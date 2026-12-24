@@ -55,19 +55,26 @@ function SignalArtwork() {
         </defs>
 
         {/* Base plane and its luminous edge */}
+        <g className="sentry-layer-base">
         <polygon points="88,337 378,184 678,343 385,507" fill="#1244ef" opacity=".2" filter="url(#blueGlow)" />
         <polygon points="92,337 378,184 676,342 385,503" fill="#071e73" fillOpacity=".35" stroke="#74aaff" strokeOpacity=".32" strokeWidth="1.2" />
         <path d="M92 337L385 503L676 342" fill="none" stroke="#9bc7ff" strokeOpacity=".55" strokeWidth="1.4" />
         <path d="M92 337L385 503L676 342" fill="none" stroke="#60a0ff" strokeWidth="7" opacity=".25" filter="url(#softGlow)" />
         <path d="M238 259L526 412M380 184L385 503M524 260L235 420" stroke="#a4cbff" strokeOpacity=".14" strokeDasharray="3 8" />
 
+                </g>
+
         {/* Lower floating layer */}
+        <g className="sentry-layer-lower">
         <polygon points="173,313 379,204 592,316 385,431" fill="#0a237d" fillOpacity=".88" stroke="#76aaff" strokeOpacity=".6" strokeWidth="1.2" />
         <polygon points="173,313 385,431 385,452 173,335" fill="url(#slabFront)" stroke="#7bb0ff" strokeOpacity=".5" />
         <polygon points="385,431 592,316 592,338 385,452" fill="url(#slabSide)" stroke="#8dbdff" strokeOpacity=".55" />
         <path d="M174 334L385 452L592 338" stroke="#b5d6ff" strokeOpacity=".45" strokeWidth="1.1" />
 
+                </g>
+
         {/* Main upper slab */}
+        <g className="sentry-layer-upper">
         <polygon points="160,258 382,140 610,260 385,382" fill="#367cff" opacity=".2" filter="url(#blueGlow)" />
         <polygon points="160,258 382,140 610,260 385,382" fill="url(#slabTop)" stroke="#c1e0ff" strokeWidth="1.35" strokeOpacity=".9" />
         <polygon points="160,258 385,382 385,411 160,284" fill="url(#slabFront)" stroke="#75aaff" strokeOpacity=".72" strokeWidth="1.2" />
@@ -86,7 +93,10 @@ function SignalArtwork() {
           <circle cx="329" cy="316" r="2.5" /><circle cx="438" cy="225" r="2.5" />
         </g>
 
+                </g>
+
         {/* Signal core */}
+        <g className="sentry-layer-core">
         <ellipse className="sentry-core-glow" cx="385" cy="258" rx="66" ry="35" fill="#79b5ff" opacity=".55" filter="url(#blueGlow)" />
         <path d="M385 191L430 215V273L385 298L340 273V215Z" fill="#0d3fc4" fillOpacity=".55" stroke="#c8e3ff" strokeOpacity=".82" />
         <path d="M385 191L430 215L385 239L340 215Z" fill="#a8d1ff" fillOpacity=".45" stroke="#e4f1ff" strokeOpacity=".8" />
@@ -99,6 +109,8 @@ function SignalArtwork() {
         <circle cx="385" cy="157" r="4" fill="#fff" filter="url(#softGlow)" />
         <circle cx="385" cy="157" r="2" fill="#fff" />
 
+                </g>
+
         {/* Report connections and beacons */}
         <g className="sentry-connection-lines" fill="none" stroke="#bbdcff" strokeWidth="1.15" strokeOpacity=".85">
           <path d="M189 235L119 197L74 197" strokeDasharray="3 5" />
@@ -106,7 +118,7 @@ function SignalArtwork() {
           <path d="M526 342L628 396L691 396" strokeDasharray="3 5" />
           <path d="M244 354L160 405L101 405" strokeDasharray="3 5" />
         </g>
-        <g>
+        <g className="sentry-beacon-points">
           <circle className="sentry-beacon-glow" cx="189" cy="235" r="10" fill="#4c91ff" opacity=".4" filter="url(#softGlow)" />
           <circle cx="189" cy="235" r="4" fill="#d8ebff" />
           <circle className="sentry-beacon-glow" cx="580" cy="228" r="10" fill="#4c91ff" opacity=".4" filter="url(#softGlow)" />

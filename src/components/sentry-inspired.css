@@ -690,7 +690,17 @@
 
 
 /* GSAP animated SVG layers: transforms stay on the SVG paint layer. */
-.sentry-artwork { will-change: transform; }
+.sentry-artwork { overflow: visible; }
+.sentry-layer-base,
+.sentry-layer-lower,
+.sentry-layer-upper,
+.sentry-layer-core,
+.sentry-connection-lines,
+.sentry-beacon-points {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+  will-change: transform, opacity;
+}
 .sentry-core-ring,
 .sentry-core-light,
 .sentry-core-node,

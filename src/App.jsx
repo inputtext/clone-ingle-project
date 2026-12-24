@@ -461,42 +461,120 @@ export default function App() {
   const appRef = useRef(null);
 
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return undefined;
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    const lenis = new Lenis({ duration: 1.08, smoothWheel: true, wheelMultiplier: 0.88, touchMultiplier: 1.25 });
-    const raf = (time) => lenis.raf(time * 1000);
-    lenis.on("scroll", ScrollTrigger.update);
-    gsap.ticker.add(raf);
-    gsap.ticker.lagSmoothing(0);
+    // Lenis drives smooth scrolling; GSAP's ticker keeps it in sync with ScrollTrigger.
+    const lenis = new Lenis({
+      duration: reduceMotion ? 0.15 : 1.08,
+      smoothWheel: !reduceMotion,
+      wheelMultiplier: 0.88,
+      touchMultiplier: 1.2,
+      syncTouch: false,
+    });
+
+    const onLenisScroll = () => ScrollTrigger.update();
+    const onGsapTick = (time) => lenis.raf(time * 1000);
+
+    lenis.on("scroll", onLenisScroll);
+    if (!reduceMotion) {
+      gsap.ticker.add(onGsapTick);
+      gsap.ticker.lagSmoothing(0);
+    }
 
     const context = gsap.context(() => {
+      if (reduceMotion) return;
+
       const hero = gsap.timeline({ defaults: { ease: "power3.out" } });
       hero
-        .from(".hero-title .headline-line", { yPercent: 110, rotate: 1.5, duration: 0.82, stagger: 0.13 })
+        .from(".site-header", { y: -14, autoAlpha: 0, duration: 0.55 })
+        .from(".hero-title .headline-line", { yPercent: 110, rotate: 1.5, duration: 0.82, stagger: 0.13 }, "-=0.2")
         .from(".hero-description", { y: 14, autoAlpha: 0, duration: 0.58 }, "-=0.35")
         .from(".hero-actions > *", { y: 14, autoAlpha: 0, duration: 0.5, stagger: 0.12 }, "-=0.3")
         .from(".laptop-stage", { y: 42, rotateX: 4, scale: 0.975, autoAlpha: 0, transformOrigin: "50% 90%", duration: 1.1 }, "-=0.05")
         .from(".civic-dashboard-grid > .demo-card", { y: 12, autoAlpha: 0, stagger: 0.07, duration: 0.38 }, "-=0.48");
 
+      // Reveal page sections only as they enter the viewport.
       gsap.utils.toArray("[data-reveal]").forEach((element) => {
         gsap.from(element, {
           y: 30,
           autoAlpha: 0,
           duration: 0.72,
           ease: "power2.out",
-          scrollTrigger: { trigger: element, start: "top 88%", once: true },
+          scrollTrigger: {
+            trigger: element,
+            start: "top 88%",
+            once: true,
+          },
         });
       });
 
-      gsap.fromTo(".dashboard-route path", { strokeDashoffset: 280 }, { strokeDashoffset: 0, duration: 2.2, ease: "power2.inOut", delay: 1.1 });
-      gsap.to(".dashboard-map-pin", { y: -2, duration: 2.4, stagger: 0.2, repeat: -1, yoyo: true, ease: "sine.inOut" });
+      // Draw the civic trend chart instead of showing every line at once.
+      gsap.utils.toArray(".civic-line-chart .trend-path").forEach((path, index) => {
+        const length = path.getTotalLength();
+        gsap.set(path, {
+          strokeDasharray: length,
+          strokeDashoffset: length,
+        });
+        gsap.to(path, {
+          strokeDashoffset: 0,
+          duration: 1.65,
+          delay: 0.85 + index * 0.13,
+          ease: "power2.out",
+        });
+      });
+
+      // Bring analytics bars and the severity gauge into view with a short stagger.
+      gsap.from(".category-bar-track i", {
+        scaleY: 0,
+        transformOrigin: "50% 100%",
+        duration: 0.85,
+        stagger: 0.075,
+        delay: 0.9,
+        ease: "back.out(1.35)",
+      });
+
+      gsap.from(".severity-gauge", {
+        autoAlpha: 0,
+        scale: 0.82,
+        rotate: -18,
+        transformOrigin: "50% 100%",
+        duration: 0.9,
+        delay: 1.05,
+        ease: "power3.out",
+      });
+
+      gsap.from(".analytics-chart i", {
+        scaleY: 0,
+        transformOrigin: "50% 100%",
+        duration: 0.7,
+        stagger: 0.055,
+        delay: 1.15,
+        ease: "power2.out",
+      });
+
+      // The map pins stay almost still; only a restrained ambient drift remains.
+      gsap.fromTo(
+        ".dashboard-route path",
+        { strokeDashoffset: 280 },
+        { strokeDashoffset: 0, duration: 2.2, ease: "power2.inOut", delay: 1.1 }
+      );
+      gsap.to(".dashboard-map-pin", {
+        y: -2,
+        duration: 2.4,
+        stagger: 0.2,
+        repeat: -1,
+        yoyo: true,
+        ease: "sine.inOut",
+      });
     }, appRef);
 
-    requestAnimationFrame(() => ScrollTrigger.refresh());
+    const refreshFrame = window.requestAnimationFrame(() => ScrollTrigger.refresh());
 
     return () => {
+      window.cancelAnimationFrame(refreshFrame);
       context.revert();
-      gsap.ticker.remove(raf);
+      lenis.off("scroll", onLenisScroll);
+      if (!reduceMotion) gsap.ticker.remove(onGsapTick);
       lenis.destroy();
     };
   }, []);

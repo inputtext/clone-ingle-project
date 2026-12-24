@@ -88,3 +88,20 @@ This phase deliberately uses the existing React + Vite + browser APIs only. Acco
 
 ### Demo entry and admin review
 Both Citizen demo and Admin demo can now be selected from either portal sign-in screen. The admin overview includes an action-required complaint review panel with direct links to report details. The public landing header keeps its report CTA uncluttered; theme switching remains in the auth and signed-in workspaces.
+
+
+## Experimental landing page branch
+
+Branch: `feature/sentry-inspired-landing`
+
+This branch replaces the public landing page with a Sentry-inspired civic product presentation while leaving the portal routes and local complaint prototype intact.
+
+- A fixed black-to-electric-blue hero gradient (CSS only; no animated gradient or shader).
+- Inline SVG isometric Civic / Signal platform artwork with location beacons and grid detailing.
+- Pale editorial feature section with four custom line illustrations.
+- A custom operations dashboard composition with illustrative report totals, activity chart, ward indicators, and priority digest.
+- Responsive desktop, tablet, and mobile layouts.
+- GSAP entrance and scroll reveals; Lenis remains the existing smooth-scroll engine.
+- Existing Citizen/Admin routes, authentication prototype, report storage, notifications, and status workflow remain in place.
+
+The chart and dashboard figures are illustrative preview data, not live municipal metrics. This branch has been source-checked against the repository files; a browser screenshot and production build have not yet been run in this environment.

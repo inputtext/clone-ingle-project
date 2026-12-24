@@ -1573,3 +1573,64 @@ html, body { background: #000 !important; }
     transition-duration: .01ms !important;
   }
 }
+
+
+/* Transition properties are declared in both modes so switching back is equally smooth. */
+.site-header, .nav-links, .issue-card, .step-card, .tracking-panel, .portal-card, .site-footer,
+.cp-app, .cp-sidebar, .cp-topbar, .cp-panel, .cp-metric, .cp-auth-card, .cp-auth-wrap,
+.cp-helper-panel, .theme-toggle, .cp-side-link, .cp-report-card, .cp-icon-button,
+.cp-app input, .cp-app select, .cp-app textarea, .cp-auth-wrap input {
+  transition:
+    background-color 230ms cubic-bezier(.22,.68,0,1),
+    color 210ms cubic-bezier(.22,.68,0,1),
+    border-color 230ms cubic-bezier(.22,.68,0,1),
+    box-shadow 230ms cubic-bezier(.22,.68,0,1);
+}
+.nav-actions {
+  display: flex !important;
+  align-items: center !important;
+  justify-self: end !important;
+  gap: 11px !important;
+}
+.cp-topbar-actions { gap: 11px !important; }
+.cp-auth-theme-toggle { box-shadow: 0 8px 25px rgba(0,0,0,.14); }
+:root[data-theme="light"] .cp-auth-theme-toggle { box-shadow: 0 8px 25px rgba(42,31,62,.08); }
+:root[data-theme="light"] .cp-main-shell { background: transparent; }
+:root[data-theme="light"] .cp-sidebar-bottom { border-color: rgba(42,31,62,.10); }
+:root[data-theme="light"] .cp-icon-button {
+  border-color: rgba(42,31,62,.11);
+  color: #6f6383;
+  background: #fff;
+}
+:root[data-theme="light"] .cp-icon-button:hover {
+  border-color: rgba(116,82,191,.28);
+  color: #5a3d91;
+  background: #f6f2fb;
+}
+:root[data-theme="light"] .cp-inline-status {
+  border-color: rgba(42,31,62,.14) !important;
+  color: #443a55 !important;
+  background: #fff !important;
+}
+:root[data-theme="light"] .cp-form-error {
+  border-color: rgba(195,75,87,.18);
+  color: #ad3f4b;
+  background: #fbebed;
+}
+:root[data-theme="light"] .cp-report-icon.tone-pothole-road-damage { color: #a65e2a; background: #fbefe7; }
+:root[data-theme="light"] .cp-report-icon.tone-garbage-waste-overflow { color: #9b741e; background: #faf4df; }
+:root[data-theme="light"] .cp-report-icon.tone-waterlogging-drainage { color: #377ca5; background: #eaf4fb; }
+:root[data-theme="light"] .cp-report-icon.tone-broken-streetlight { color: #7254ad; background: #f0eafb; }
+:root[data-theme="light"] .cp-report-icon.tone-sewage-open-drain { color: #2e8871; background: #e8f5f0; }
+:root[data-theme="light"] .cp-report-icon.tone-encroachment { color: #6c6b8d; background: #efeff7; }
+@media (max-width: 900px) {
+  .nav-actions { gap: 8px !important; }
+}
+@media (max-width: 760px) {
+  .nav-actions { gap: 8px !important; }
+  .nav-actions .theme-toggle { min-width: 66px; height: 35px; padding: 0 8px; }
+}
+@media (max-width: 480px) {
+  .theme-toggle { min-width: 66px; height: 35px; padding: 0 8px; }
+  .theme-toggle-label { font-size: 8px; }
+}

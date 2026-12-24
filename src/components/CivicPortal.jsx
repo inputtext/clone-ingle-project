@@ -12,6 +12,7 @@ import {
 } from "../lib/civic-store.js";
 import "../portal.css";
 import ThemeToggle from "./ThemeToggle.jsx";
+import ThemeToggle from "./ThemeToggle.jsx";
 
 function formatDate(value) {
   if (!value) return "—";
@@ -86,6 +87,7 @@ function PortalAuth({ mode, navigate, onLogin, onSignup, onDemoAdmin, onDemoCiti
 
   return (
     <div className="cp-auth-wrap">
+      <ThemeToggle className="cp-auth-theme-toggle" theme={theme} onToggle={onToggleTheme} />
       <div className="cp-auth-glow" />
       <button className="cp-back-home" onClick={() => navigate("/")}><ArrowLeft size={15} /> Back to Civic / Signal</button>
       <div className="cp-auth-card">
@@ -157,6 +159,7 @@ function PortalTopbar({ session, title, unread, navigate, onLogout, theme, onTog
     <div className="cp-topbar">
       <div><span className="cp-topbar-overline">{session.role === "admin" ? "MUNICIPAL WORKSPACE" : "CITIZEN WORKSPACE"}</span><strong>{title}</strong></div>
       <div className="cp-topbar-actions">
+        <ThemeToggle theme={theme} onToggle={onToggleTheme} />
         {session.role === "citizen" ? <button className="cp-icon-button cp-notification-trigger" onClick={() => navigate("/portal/notifications")} aria-label="Notifications"><Bell size={16} />{unread > 0 ? <i>{unread}</i> : null}</button> : null}
         <span className="cp-topbar-role">{session.role === "admin" ? "ADMIN" : "CITIZEN"}</span>
         <span className="cp-avatar">{(session.name || "C").slice(0, 1).toUpperCase()}</span>

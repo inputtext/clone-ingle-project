@@ -651,58 +651,44 @@ export default function App() {
 
         // Keep only a restrained signal pulse after the one-time layer assembly.
         gsap.to(".sentry-core-ring", {
-          scale: 1.42,
           opacity: 0.16,
           duration: 2.35,
           repeat: -1,
           yoyo: true,
           ease: "sine.inOut",
-          transformOrigin: "50% 50%",
-          transformBox: "fill-box",
         });
 
         gsap.to(".sentry-core-light", {
-          scale: 1.17,
           opacity: 0.76,
           duration: 1.75,
           repeat: -1,
           yoyo: true,
           ease: "sine.inOut",
-          transformOrigin: "50% 50%",
-          transformBox: "fill-box",
         });
 
         gsap.to(".sentry-core-node", {
-          scale: 1.3,
+          opacity: 0.78,
           duration: 1.35,
           repeat: -1,
           yoyo: true,
           ease: "sine.inOut",
-          transformOrigin: "50% 50%",
-          transformBox: "fill-box",
         });
 
         gsap.to(".sentry-core-glow", {
-          scale: 1.16,
           opacity: 0.78,
           duration: 2.3,
           repeat: -1,
           yoyo: true,
           ease: "sine.inOut",
-          transformOrigin: "50% 50%",
-          transformBox: "fill-box",
         });
 
         gsap.to(".sentry-beacon-glow", {
-          scale: 1.42,
           opacity: 0.92,
           duration: 1.7,
           repeat: -1,
           yoyo: true,
           stagger: { each: 0.32, from: "random" },
           ease: "sine.inOut",
-          transformOrigin: "50% 50%",
-          transformBox: "fill-box",
         });
 
         gsap.to(".sentry-signal-beam", {

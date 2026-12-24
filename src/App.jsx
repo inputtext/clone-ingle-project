@@ -1,7 +1,7 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   Activity,
-  ArrowDown,
+  ArrowDownRight,
   ArrowRight,
   ArrowUpRight,
   Check,
@@ -14,11 +14,11 @@ import {
   MapPin,
   Menu,
   MessageCircle,
+  Search,
   ShieldCheck,
   Sparkles,
   Trash2,
   Trees,
-  Waves,
   X,
 } from "lucide-react";
 import { gsap } from "gsap";
@@ -27,386 +27,271 @@ import Lenis from "lenis";
 
 gsap.registerPlugin(ScrollTrigger);
 
-const reportTypes = [
-  {
-    number: "01",
-    title: "Roads & footpaths",
-    description: "Potholes, damaged pavements and unsafe crossings.",
-    icon: Construction,
-    className: "issue-road",
-  },
-  {
-    number: "02",
-    title: "Waste & sanitation",
-    description: "Overflowing bins, litter and uncollected waste.",
-    icon: Trash2,
-    className: "issue-waste",
-  },
-  {
-    number: "03",
-    title: "Water & drainage",
-    description: "Leaks, waterlogging and blocked drains.",
-    icon: Droplets,
-    className: "issue-water",
-  },
-  {
-    number: "04",
-    title: "Street lighting",
-    description: "Dark streets, damaged lights and unsafe public areas.",
-    icon: Lightbulb,
-    className: "issue-light",
-  },
-  {
-    number: "05",
-    title: "Public spaces",
-    description: "Parks, footpaths and shared neighbourhood spaces.",
-    icon: Trees,
-    className: "issue-parks",
-  },
-  {
-    number: "06",
-    title: "Other civic issues",
-    description: "Something else that needs the city's attention.",
-    icon: Waves,
-    className: "issue-other",
-  },
+const issues = [
+  { number: "01", title: "Roads & footpaths", copy: "Potholes, damaged pavements and unsafe crossings.", icon: Construction, tone: "blue" },
+  { number: "02", title: "Waste & sanitation", copy: "Overflowing bins, litter and missed collections.", icon: Trash2, tone: "violet" },
+  { number: "03", title: "Water & drainage", copy: "Leaks, waterlogging and blocked drains.", icon: Droplets, tone: "cyan" },
+  { number: "04", title: "Street lighting", copy: "Dark streets and broken public lighting.", icon: Lightbulb, tone: "amber" },
+  { number: "05", title: "Parks & public spaces", copy: "Shared spaces that need care and attention.", icon: Trees, tone: "green" },
+  { number: "06", title: "Something else", copy: "Give any other local issue a place to be heard.", icon: MessageCircle, tone: "slate" },
 ];
 
 const steps = [
-  {
-    number: "01",
-    title: "Make it visible.",
-    body: "Share what is happening, add a photo, and tell us where the issue is.",
-    icon: FileCheck2,
-  },
-  {
-    number: "02",
-    title: "Get it to the right desk.",
-    body: "Reports can be categorised, given a severity context, and routed for municipal review. A built-in civic assistant can also answer common reporting questions.",
-    icon: Sparkles,
-  },
-  {
-    number: "03",
-    title: "Follow every step.",
-    body: "Use your complaint ID to see updates, from review to action and resolution.",
-    icon: Activity,
-  },
+  { number: "01", title: "Raise an issue", copy: "Add a photo, describe what happened, and pinpoint where it needs attention.", icon: FileCheck2 },
+  { number: "02", title: "Get it reviewed", copy: "The report is organised with a category and priority context for the right team.", icon: Sparkles },
+  { number: "03", title: "Follow the progress", copy: "Keep your reference ID and see each update through to resolution.", icon: Activity },
 ];
 
-function CityMapArtwork() {
+function Brand({ footer = false }) {
   return (
-    <div className="city-map-art" aria-label="Illustrated city map with highlighted civic locations" role="img">
-      <div className="map-grid" />
-      <svg className="map-drawing" viewBox="0 0 720 570" fill="none" aria-hidden="true">
-        <rect x="22" y="20" width="676" height="530" rx="26" fill="#E9EDE4" />
-        <path d="M-8 160L728 160M-8 328L728 328M-8 470L728 470M170 -10L170 580M365 -10L365 580M548 -10L548 580" stroke="#FCFCF8" strokeWidth="38" />
-        <path d="M-8 160L728 160M-8 328L728 328M-8 470L728 470M170 -10L170 580M365 -10L365 580M548 -10L548 580" stroke="#D7DDD3" strokeWidth="1.5" strokeDasharray="5 9" />
-        <path d="M35 40H140V122H35V40ZM201 42H330V126H201V42ZM397 40H515V126H397V40ZM574 42H675V126H574V42Z" fill="#DBE4D7" />
-        <path d="M42 202H140V294H42V202ZM203 202H330V294H203V202ZM395 204H514V294H395V204ZM575 202H674V294H575V202Z" fill="#E0E7DB" />
-        <path d="M42 356H139V435H42V356ZM204 354H331V435H204V354ZM397 355H511V434H397V355ZM578 355H673V435H578V355Z" fill="#DFE6DC" />
-        <path d="M42 493H140V535H42V493ZM203 492H331V535H203V492ZM399 493H514V535H399V493ZM576 492H674V535H576V492Z" fill="#DEE7DB" />
-        <path d="M402 366C427 344 469 344 494 365C519 387 517 416 494 438C472 459 431 457 409 436C386 415 381 386 402 366Z" fill="#C9D9BE" />
-        <path d="M411 383C428 365 462 365 481 383C499 401 492 424 474 437C455 450 428 443 414 427C400 412 398 397 411 383Z" fill="#B7CBAA" />
-        <path d="M67 390L110 390M67 405L110 405M67 420L110 420" stroke="#B8C9B2" strokeWidth="4" strokeLinecap="round" />
-        <path d="M230 230H303M230 248H286M230 266H302" stroke="#C4D0C0" strokeWidth="5" strokeLinecap="round" />
-        <path d="M422 72H488M422 91H480M422 110H470" stroke="#C3D0BF" strokeWidth="5" strokeLinecap="round" />
-        <path d="M598 225H649M598 243H635" stroke="#C3D0BF" strokeWidth="5" strokeLinecap="round" />
-        <path d="M88 89C128 125 150 152 190 190C243 240 299 265 365 267C431 269 463 304 479 360C494 414 531 441 604 460" stroke="#F5F7EF" strokeWidth="12" strokeLinecap="round" />
-        <path className="map-route" d="M88 89C128 125 150 152 190 190C243 240 299 265 365 267C431 269 463 304 479 360C494 414 531 441 604 460" stroke="#3E735F" strokeWidth="4" strokeLinecap="round" strokeDasharray="8 9" />
-        <circle cx="88" cy="89" r="9" fill="#3E735F" stroke="#F5F7EF" strokeWidth="5" />
-        <circle cx="604" cy="460" r="9" fill="#3E735F" stroke="#F5F7EF" strokeWidth="5" />
-      </svg>
-      <div className="map-label label-north">NORTH WARD</div>
-      <div className="map-label label-park">RIVERFRONT PARK</div>
-      <div className="map-pin map-pin-one"><span /><MapPin size={19} /></div>
-      <div className="map-pin map-pin-two"><span /><MapPin size={19} /></div>
-      <div className="map-pin map-pin-three"><span /><MapPin size={19} /></div>
-      <div className="map-status-card">
-        <div className="status-card-top">
-          <span className="status-dot" />
-          <span>REPORT PREVIEW</span>
-          <span className="status-card-date">TODAY · 10:42</span>
-        </div>
-        <div className="status-card-body">
-          <div className="status-icon"><Lightbulb size={18} /></div>
-          <div>
-            <strong>Streetlight outage</strong>
-            <span>Ward 12 · Example report</span>
-          </div>
-          <span className="status-pill">RECEIVED</span>
-        </div>
-        <div className="status-card-footer"><span>REPORT ID</span><b>CS–0248</b></div>
-      </div>
-      <div className="map-floating-note">
-        <div className="note-icon"><ShieldCheck size={16} /></div>
-        <div><b>Visible by design.</b><span>Every report has a trail.</span></div>
-      </div>
-      <div className="map-compass"><span>N</span><ArrowUpRight size={15} /></div>
-    </div>
+    <a className={footer ? "brand brand-footer" : "brand"} href="#top" aria-label="Civic Signal home">
+      <span className="brand-symbol"><Activity size={17} strokeWidth={2.4} /></span>
+      <span className="brand-wordmark">CIVIC<span>/</span>SIGNAL</span>
+    </a>
   );
 }
 
 function Header() {
-  const [menuOpen, setMenuOpen] = useState(false);
-
-  const closeMenu = () => setMenuOpen(false);
+  const [open, setOpen] = useState(false);
+  const close = () => setOpen(false);
 
   return (
     <header className="site-header">
-      <div className="container nav-wrap">
-        <a className="brand" href="#top" aria-label="Civic Signal home" onClick={closeMenu}>
-          <span className="brand-mark"><Activity size={17} strokeWidth={2.5} /></span>
-          <span>CIVIC<span className="brand-slash">/</span>SIGNAL</span>
-        </a>
-        <button
-          className="mobile-menu-toggle"
-          type="button"
-          aria-label={menuOpen ? "Close menu" : "Open menu"}
-          aria-expanded={menuOpen}
-          onClick={() => setMenuOpen(!menuOpen)}
-        >
-          {menuOpen ? <X size={20} /> : <Menu size={20} />}
+      <div className="container nav-inner">
+        <Brand />
+        <button className="menu-toggle" type="button" aria-label={open ? "Close navigation" : "Open navigation"} aria-expanded={open} onClick={() => setOpen(!open)}>
+          {open ? <X size={20} /> : <Menu size={20} />}
         </button>
-        <nav className={menuOpen ? "main-nav is-open" : "main-nav"} aria-label="Main navigation">
-          <a href="#how-it-works" onClick={closeMenu}>How it works</a>
-          <a href="#issues" onClick={closeMenu}>What to report</a>
-          <a href="#transparency" onClick={closeMenu}>Transparency</a>
-          <a className="nav-admin" href="#access" onClick={closeMenu}>Admin access <ArrowUpRight size={14} /></a>
+        <nav className={open ? "nav-links nav-open" : "nav-links"} aria-label="Main navigation">
+          <a href="#how-it-works" onClick={close}>How it works</a>
+          <a href="#issues" onClick={close}>What to report</a>
+          <a href="#transparency" onClick={close}>Transparency</a>
+          <a href="#admin" onClick={close}>Admin access <ArrowUpRight size={14} /></a>
         </nav>
-        <a className="button button-dark nav-cta" href="#access">Make a report <ArrowUpRight size={15} /></a>
+        <a className="button button-primary nav-action" href="#citizen">Make a report <ArrowUpRight size={15} /></a>
       </div>
     </header>
+  );
+}
+
+function CityMap() {
+  return (
+    <div className="map-panel" role="img" aria-label="Illustrated city map with sample civic report locations">
+      <div className="map-topline">
+        <span className="map-live"><i /> CITY MAP PREVIEW</span>
+        <span className="map-location">NAGPUR · SAMPLE VIEW</span>
+      </div>
+      <svg className="map-svg" viewBox="0 0 620 400" fill="none" aria-hidden="true">
+        <rect width="620" height="400" fill="#EAF0F8" />
+        <path d="M0 93H620M0 205H620M0 320H620M116 0V400M286 0V400M461 0V400" stroke="#FFFFFF" strokeWidth="25" />
+        <path d="M0 93H620M0 205H620M0 320H620M116 0V400M286 0V400M461 0V400" stroke="#C9D5E7" strokeWidth="1.4" strokeDasharray="5 8" />
+        <path d="M22 18H96V72H22V18ZM145 20H263V73H145V20ZM312 19H437V72H312V19ZM487 20H598V73H487V20Z" fill="#D9E4F2" />
+        <path d="M21 118H94V180H21V118ZM145 119H263V181H145V119ZM312 118H437V181H312V118ZM488 119H599V181H488V119Z" fill="#DDE7F3" />
+        <path d="M22 231H96V294H22V231ZM145 232H263V294H145V232ZM312 231H437V294H312V231ZM487 232H599V294H487V232Z" fill="#D9E4F2" />
+        <path d="M21 345H95V382H21V345ZM145 345H263V382H145V345ZM312 345H437V382H312V345ZM488 345H598V382H488V345Z" fill="#DDE7F3" />
+        <path d="M337 239C357 218 396 218 416 240C437 263 425 294 404 307C382 321 350 311 337 289C325 270 322 254 337 239Z" fill="#C9DDF2" />
+        <path d="M36 38H78M36 52H78M167 139H236M167 153H222M333 37H414M333 52H400M507 254H570M507 268H555" stroke="#B8C9E0" strokeWidth="5" strokeLinecap="round" />
+        <path className="map-route" d="M62 46C103 73 116 121 162 151C208 181 247 173 287 199C327 224 342 257 378 268C416 279 463 300 545 361" stroke="#3268E9" strokeWidth="4" strokeLinecap="round" strokeDasharray="8 9" />
+        <circle cx="62" cy="46" r="8" fill="#3268E9" stroke="#FFFFFF" strokeWidth="5" />
+        <circle cx="545" cy="361" r="8" fill="#3268E9" stroke="#FFFFFF" strokeWidth="5" />
+      </svg>
+      <div className="map-ward-label ward-one">WARD 04</div>
+      <div className="map-ward-label ward-two">CIVIC ZONE</div>
+      <div className="map-marker marker-one"><MapPin size={17} /></div>
+      <div className="map-marker marker-two"><MapPin size={17} /></div>
+      <div className="map-marker marker-three"><MapPin size={17} /></div>
+      <div className="map-key"><span><i className="key-blue" /> Report location</span><span><i className="key-line" /> Route preview</span></div>
+      <div className="map-zoom"><span>+</span><span>−</span></div>
+    </div>
+  );
+}
+
+function HeroDashboard() {
+  return (
+    <div className="hero-visual">
+      <div className="visual-heading">
+        <div><span className="visual-kicker">THE CITY, IN CONTEXT</span><strong>Neighbourhood overview</strong></div>
+        <span className="preview-tag">PRODUCT PREVIEW</span>
+      </div>
+      <CityMap />
+      <div className="floating-report-card">
+        <div className="report-card-head"><span className="report-card-label"><i /> NEW REPORT</span><span className="report-date">JUST NOW</span></div>
+        <div className="report-card-main">
+          <div className="report-card-icon"><Lightbulb size={19} /></div>
+          <div className="report-card-title"><strong>Streetlight outage</strong><span><MapPin size={12} /> Ward 12 · Sample location</span></div>
+          <span className="report-status">RECEIVED</span>
+        </div>
+        <div className="report-card-foot"><span>REFERENCE ID</span><b>CS–0248</b></div>
+      </div>
+      <div className="floating-note"><span className="floating-note-icon"><ShieldCheck size={17} /></span><span><b>Every report matters.</b><small>Every update has a place.</small></span></div>
+      <div className="visual-side-note">01 <span /> LOCAL ISSUES. CLEARER ACTION.</div>
+    </div>
   );
 }
 
 function Hero() {
   return (
     <section className="hero-section" id="top">
-      <div className="container hero-grid">
-        <div className="hero-copy">
-          <div className="eyebrow hero-eyebrow"><span className="eyebrow-line" /> CITIZEN-LED. CITY-READY.</div>
+      <div className="container hero-layout">
+        <div className="hero-content">
+          <div className="eyebrow hero-eyebrow"><span className="eyebrow-dot" /> A CITIZEN-FIRST CIVIC PLATFORM</div>
           <h1 className="hero-title">
-            <span className="title-line">A better city</span>
-            <span className="title-line title-line-italic">starts with</span>
-            <span className="title-line title-line-accent">being heard<span className="title-period">.</span></span>
+            <span className="hero-line">Your city.</span>
+            <span className="hero-line">Your <em>voice.</em></span>
+            <span className="hero-line hero-line-blue">Real progress.</span>
           </h1>
-          <p className="hero-description">
-            The small things that affect your everyday life deserve to be seen.
-            Report local issues, follow what happens next, and help your
-            neighbourhood move forward.
-          </p>
+          <p className="hero-copy">The issues closest to home deserve a clear path forward. Report local problems, stay in the loop, and help your neighbourhood move ahead.</p>
           <div className="hero-actions">
-            <a href="#access" className="button button-green">Raise your voice <ArrowUpRight size={17} /></a>
-            <a href="#how-it-works" className="text-link">See how it works <ArrowRight size={16} /></a>
+            <a className="button button-primary" href="#citizen">Make a report <ArrowUpRight size={16} /></a>
+            <a className="button button-quiet" href="#how-it-works">Explore how it works <ArrowRight size={16} /></a>
           </div>
-          <div className="hero-footnote">
-            <span className="footnote-avatars" aria-hidden="true"><i>c</i><i>+</i><i>n</i></span>
-            <span>A clearer line between citizens and city services.</span>
-          </div>
+          <div className="hero-assurance"><span className="assurance-icon"><ShieldCheck size={16} /></span><span>One clear connection between citizens and city services.</span></div>
         </div>
-        <div className="hero-visual-wrap">
-          <div className="visual-index"><span>01</span><i /> A CITY, IN VIEW</div>
-          <CityMapArtwork />
-          <div className="visual-caption"><span>FIG. 01</span><span>ISSUES ARE LOCAL. ACTION SHOULD BE TOO.</span></div>
-        </div>
+        <HeroDashboard />
       </div>
-      <a className="scroll-cue" href="#intro"><span>SCROLL TO EXPLORE</span><ArrowDown size={14} /></a>
+      <div className="hero-bottom container"><span>BUILT FOR EVERYDAY CITY LIFE</span><span>SCROLL TO EXPLORE <ArrowDownRight size={14} /></span></div>
     </section>
   );
 }
 
-function IntroSection() {
+function TrustStrip() {
   return (
-    <section className="intro-section section-pad" id="intro">
-      <div className="container intro-grid">
-        <div className="eyebrow reveal"><span className="eyebrow-line" /> THE CIVIC CONNECTION</div>
-        <div className="intro-content">
-          <h2 className="section-heading reveal">
-            Your street is part of <span className="serif-accent">the bigger picture.</span>
-          </h2>
-          <div className="intro-bottom reveal">
-            <p>
-              A broken streetlight. A blocked drain. Waste that never gets picked up.
-              When everyday problems are easy to report and easier to follow, the
-              whole city gets a better chance to respond.
-            </p>
-            <div className="intro-stamp"><span>BUILT AROUND</span><b>PEOPLE<br />FIRST.</b><span>NOT PAPERWORK.</span></div>
-          </div>
-        </div>
+    <section className="trust-strip">
+      <div className="container trust-inner">
+        <div className="trust-intro"><span className="trust-overline">A BETTER WAY TO</span><strong>BE HEARD.</strong></div>
+        <div className="trust-item"><span className="trust-number">01</span><span><b>Report simply</b><small>Share what needs attention.</small></span></div>
+        <div className="trust-item"><span className="trust-number">02</span><span><b>Follow clearly</b><small>Keep your reference ID close.</small></span></div>
+        <div className="trust-item"><span className="trust-number">03</span><span><b>See what changes</b><small>Stay informed at every stage.</small></span></div>
       </div>
     </section>
   );
 }
 
-function IssueSection() {
+function IssuesSection() {
   return (
     <section className="issues-section section-pad" id="issues">
       <div className="container">
-        <div className="section-topline">
-          <div>
-            <div className="eyebrow reveal"><span className="eyebrow-line" /> WHAT NEEDS ATTENTION</div>
-            <h2 className="section-heading reveal">A better city starts<br />with <span className="serif-accent">the everyday.</span></h2>
-          </div>
-          <p className="section-aside reveal">From the road you take to work to the park outside your home — give local issues a clear place to go.</p>
+        <div className="section-heading-row">
+          <div><div className="eyebrow"><span className="eyebrow-dot" /> WHAT NEEDS ATTENTION</div><h2 className="section-title">Everyday issues.<br /><span>One place to start.</span></h2></div>
+          <p className="section-intro">From the road outside your home to the park around the corner, give local issues a clear place to go.</p>
         </div>
         <div className="issues-grid">
-          {reportTypes.map((item) => {
-            const Icon = item.icon;
-            return (
-              <article className={"issue-card " + item.className} key={item.number} data-reveal>
-                <div className="issue-card-top"><span>{item.number} / 06</span><ArrowUpRight size={17} /></div>
-                <div className="issue-icon"><Icon size={23} strokeWidth={1.7} /></div>
-                <h3>{item.title}</h3>
-                <p>{item.description}</p>
-              </article>
-            );
-          })}
+          {issues.map(({ number, title, copy, icon: Icon, tone }) => (
+            <article className="issue-card" data-reveal key={number}>
+              <div className="issue-top"><span>{number} / 06</span><ArrowUpRight size={16} /></div>
+              <div className={"issue-icon tone-" + tone}><Icon size={22} strokeWidth={1.8} /></div>
+              <h3>{title}</h3>
+              <p>{copy}</p>
+            </article>
+          ))}
         </div>
-        <div className="issues-footnote reveal"><span className="footnote-star">✳</span> Not sure where it belongs? Start with what you see. The right category can be suggested during reporting.</div>
+        <div className="issues-note"><Sparkles size={15} /><span>Not sure how to categorise it? Assisted reporting can help guide the first step.</span></div>
       </div>
     </section>
   );
 }
 
-function ProcessSection() {
+function StepsSection() {
   return (
-    <section className="process-section section-pad" id="how-it-works">
+    <section className="steps-section section-pad" id="how-it-works">
       <div className="container">
-        <div className="process-heading">
-          <div>
-            <div className="eyebrow eyebrow-light reveal"><span className="eyebrow-line" /> A SIMPLE WAY FORWARD</div>
-            <h2 className="section-heading section-heading-light reveal">From a street corner<br />to <span className="serif-accent">a city response.</span></h2>
-          </div>
-          <div className="process-note reveal">
-            <span className="process-note-mark"><MessageCircle size={18} /></span>
-            <p>Good civic communication shouldn't feel like a maze. It should feel like a conversation with a clear next step.</p>
-          </div>
+        <div className="steps-heading">
+          <div><div className="eyebrow eyebrow-light"><span className="eyebrow-dot" /> A CLEARER CIVIC JOURNEY</div><h2 className="section-title section-title-light">From report<br />to <span>real response.</span></h2></div>
+          <p>Good civic communication shouldn't feel like a maze. It should feel like a clear next step.</p>
         </div>
         <div className="steps-grid">
-          {steps.map((step) => {
-            const Icon = step.icon;
-            return (
-              <article className="step-card" key={step.number} data-reveal>
-                <div className="step-top"><span>{step.number}</span><Icon size={22} strokeWidth={1.5} /></div>
-                <h3>{step.title}</h3>
-                <p>{step.body}</p>
-                <div className="step-rule" />
-              </article>
-            );
-          })}
-        </div>
-        <div className="process-bottomline"><span>LESS GUESSWORK.</span><span>MORE FOLLOW-THROUGH.</span><span>BETTER NEIGHBOURHOODS.</span></div>
-      </div>
-    </section>
-  );
-}
-
-function TransparencySection() {
-  return (
-    <section className="transparency-section section-pad" id="transparency">
-      <div className="container transparency-grid">
-        <div className="transparency-copy">
-          <div className="eyebrow reveal"><span className="eyebrow-line" /> NOTHING LOST IN THE LOOP</div>
-          <h2 className="section-heading reveal">A report should never <span className="serif-accent">disappear</span> into a queue.</h2>
-          <p className="transparency-description reveal">
-            A unique complaint ID gives every issue a reference point. Citizens can
-            follow status changes, while municipal teams get a clearer view of what
-            needs attention.
-          </p>
-          <div className="transparency-points">
-            <div className="transparency-point reveal"><span><Check size={14} /></span><p>One reference ID for every report</p></div>
-            <div className="transparency-point reveal"><span><Check size={14} /></span><p>Clear updates at every stage</p></div>
-            <div className="transparency-point reveal"><span><Check size={14} /></span><p>Resolution history that stays visible</p></div>
-          </div>
-        </div>
-        <div className="tracking-preview reveal">
-          <div className="tracking-preview-head">
-            <div><span className="preview-label">CITIZEN VIEW · SAMPLE</span><h3>Complaint timeline</h3></div>
-            <span className="preview-id">#CS–0248</span>
-          </div>
-          <div className="tracking-issue">
-            <div className="tracking-thumb"><Lightbulb size={25} /></div>
-            <div><b>Streetlight not working</b><span><MapPin size={12} /> Ward 12 · Sample location</span></div>
-          </div>
-          <div className="tracking-timeline">
-            <div className="timeline-item is-done">
-              <div className="timeline-marker"><Check size={12} /></div>
-              <div><b>Report submitted</b><span>Complaint received for review</span></div>
-              <time>10:42 AM</time>
-            </div>
-            <div className="timeline-item is-current">
-              <div className="timeline-marker"><span /></div>
-              <div><b>Under review</b><span>Awaiting municipal assessment</span></div>
-              <span className="timeline-now">CURRENT</span>
-            </div>
-            <div className="timeline-item is-future">
-              <div className="timeline-marker" />
-              <div><b>In progress</b><span>Work assigned to a field team</span></div>
-            </div>
-            <div className="timeline-item is-future">
-              <div className="timeline-marker" />
-              <div><b>Resolved</b><span>Confirmation and closure</span></div>
-            </div>
-          </div>
-          <div className="tracking-preview-foot"><ShieldCheck size={15} /><span>Status updates can notify citizens · rejection reasons stay visible</span></div>
+          {steps.map(({ number, title, copy, icon: Icon }) => (
+            <article className="step-card" data-reveal key={number}>
+              <div className="step-top"><span>{number}</span><Icon size={23} strokeWidth={1.7} /></div>
+              <h3>{title}</h3><p>{copy}</p>
+              <div className="step-bottom"><span>STEP {number}</span><ChevronRight size={16} /></div>
+            </article>
+          ))}
         </div>
       </div>
     </section>
   );
 }
 
-function IntelligenceSection() {
+function TrackingSection() {
   return (
-    <section className="intelligence-section">
-      <div className="container intelligence-card">
-        <div className="intelligence-copy">
-          <div className="eyebrow eyebrow-light"><span className="eyebrow-line" /> BETTER INFORMATION. BETTER ACTION.</div>
-          <h2>Make the first<br />report <span className="serif-accent">count.</span></h2>
-          <p>Photo-assisted reporting can help identify an issue, suggest a category, and highlight its urgency — giving people a simpler starting point and teams more useful context.</p>
-          <div className="intelligence-tags"><span><Sparkles size={13} /> SMART TRIAGE</span><span><Activity size={13} /> SEVERITY CONTEXT</span></div>
-        </div>
-        <div className="intelligence-visual">
-          <div className="scan-frame">
-            <div className="scan-corner corner-tl" /><div className="scan-corner corner-tr" /><div className="scan-corner corner-bl" /><div className="scan-corner corner-br" />
-            <div className="scan-crosshair"><span /><i /></div>
-            <div className="scan-overlay-label"><span className="status-dot" /> IMAGE ANALYSIS PREVIEW</div>
-            <div className="scan-object"><Construction size={76} strokeWidth={0.8} /></div>
-            <div className="scan-result">
-              <div className="scan-result-top"><span>DETECTED ISSUE</span><span>01 / 03</span></div>
-              <b>Road surface damage</b>
-              <div className="scan-result-bottom"><span>Suggested priority</span><strong>REVIEW</strong></div>
-            </div>
+    <section className="tracking-section section-pad" id="transparency">
+      <div className="container tracking-layout">
+        <div className="tracking-copy">
+          <div className="eyebrow"><span className="eyebrow-dot" /> TRANSPARENCY, BUILT IN</div>
+          <h2 className="section-title">A report should never get <span>lost in the loop.</span></h2>
+          <p>Every submission gets a reference point. Citizens can follow status changes, understand what happens next, and see when an issue is resolved.</p>
+          <div className="tracking-benefits">
+            <div><span><Check size={14} /></span> A unique reference ID for every report</div>
+            <div><span><Check size={14} /></span> Clear status updates and notifications</div>
+            <div><span><Check size={14} /></span> A visible trail from report to resolution</div>
           </div>
-          <span className="intelligence-caption">CONCEPTUAL AI-ASSISTED REPORTING</span>
+          <a className="inline-link" href="#citizen">See the citizen experience <ArrowUpRight size={15} /></a>
+        </div>
+        <div className="tracking-window" data-reveal>
+          <div className="tracking-window-top"><div><span className="window-label">CITIZEN WORKSPACE / SAMPLE</span><h3>Complaint activity</h3></div><span className="window-ref">#CS–0248</span></div>
+          <div className="tracking-subject">
+            <div className="subject-icon"><Lightbulb size={21} /></div>
+            <div><strong>Streetlight not working</strong><span><MapPin size={12} /> Ward 12 · Sample location</span></div>
+            <span className="subject-priority">MEDIUM</span>
+          </div>
+          <div className="timeline">
+            <div className="timeline-row is-complete"><div className="timeline-node"><Check size={11} /></div><div><b>Report submitted</b><small>We've received your complaint.</small></div><time>10:42 AM</time></div>
+            <div className="timeline-row is-active"><div className="timeline-node"><i /></div><div><b>Pending review</b><small>Awaiting municipal assessment.</small></div><span className="current-label">CURRENT</span></div>
+            <div className="timeline-row is-next"><div className="timeline-node" /><div><b>In progress</b><small>The assigned team begins the work.</small></div></div>
+            <div className="timeline-row is-next"><div className="timeline-node" /><div><b>Resolved</b><small>You'll be notified when it's complete.</small></div></div>
+          </div>
+          <div className="tracking-window-foot"><ShieldCheck size={15} /><span>Illustrative preview · updates stay connected to your report.</span></div>
         </div>
       </div>
     </section>
   );
 }
 
-function AccessSection() {
+function SmartReportingSection() {
   return (
-    <section className="access-section section-pad" id="access">
+    <section className="smart-section">
+      <div className="container smart-card">
+        <div className="smart-copy">
+          <div className="eyebrow eyebrow-light"><span className="eyebrow-dot" /> SMARTER REPORTING</div>
+          <h2>Make the first<br />report <span>count.</span></h2>
+          <p>Photo-assisted reporting can help suggest an issue category, surface severity context, and turn an observation into a clearer report for review.</p>
+          <div className="smart-pills"><span><Sparkles size={14} /> CATEGORY SUGGESTIONS</span><span><Activity size={14} /> PRIORITY CONTEXT</span></div>
+        </div>
+        <div className="analysis-card" data-reveal>
+          <div className="analysis-header"><span><i /> REPORT ASSISTANT</span><span>CONCEPT PREVIEW</span></div>
+          <div className="upload-zone"><div className="upload-illustration"><Construction size={48} strokeWidth={1.3} /></div><div><strong>Issue photo attached</strong><small>road-condition-sample.jpg · 2.4 MB</small></div><span className="upload-check"><Check size={13} /></span></div>
+          <div className="analysis-result">
+            <div className="analysis-label">SUGGESTED CATEGORY</div><strong>Road surface damage</strong>
+            <div className="analysis-meta"><span>SEVERITY CONTEXT</span><b>REVIEW REQUIRED</b></div>
+          </div>
+          <div className="analysis-foot"><ShieldCheck size={14} /> Citizen confirms all suggested details before submission.</div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function PortalsSection() {
+  return (
+    <section className="portals-section section-pad" id="citizen">
       <div className="container">
-        <div className="access-heading">
-          <div className="eyebrow reveal"><span className="eyebrow-line" /> ONE CITY. TWO SIDES OF ACTION.</div>
-          <h2 className="section-heading reveal">A shared goal.<br /><span className="serif-accent">A clearer connection.</span></h2>
-        </div>
-        <div className="access-grid">
-          <article className="access-card access-citizen reveal">
-            <div className="access-card-head"><span>01 / FOR RESIDENTS</span><span className="access-icon"><MessageCircle size={19} /></span></div>
-            <h3>Make your<br /><span className="serif-accent">voice count.</span></h3>
-            <p>Report issues, keep your complaint ID close, revisit your history, and receive clear updates as the city responds.</p>
-            <div className="access-card-foot"><span>THE CITIZEN EXPERIENCE</span><span className="coming-soon">COMING IN NEXT PHASE</span></div>
+        <div className="eyebrow"><span className="eyebrow-dot" /> ONE CITY. TWO CONNECTED EXPERIENCES.</div>
+        <div className="portals-heading"><h2 className="section-title">Better together.<br /><span>Clearer at every step.</span></h2><p>A shared civic process designed around the people who report issues and the teams who respond.</p></div>
+        <div className="portal-grid">
+          <article className="portal-card citizen-card" data-reveal>
+            <div className="portal-top"><span>01 / FOR RESIDENTS</span><span className="portal-icon"><MessageCircle size={20} /></span></div>
+            <div className="portal-art citizen-art"><div className="art-circle art-circle-one" /><div className="art-circle art-circle-two" /><div className="art-ui"><span>YOUR REPORT</span><b>Make your voice count.</b><small>Report · Track · Stay informed</small><ArrowUpRight size={18} /></div></div>
+            <h3>The citizen portal</h3><p>Report issues, revisit your complaint history, and receive clear updates as the city responds.</p>
+            <span className="portal-status">CITIZEN WORKSPACE · NEXT PHASE</span>
           </article>
-          <article className="access-card access-admin reveal">
-            <div className="access-card-head"><span>02 / FOR CITY TEAMS</span><span className="access-icon"><ShieldCheck size={19} /></span></div>
-            <h3>Turn reports<br /><span className="serif-accent">into action.</span></h3>
-            <p>Review incoming reports, search and filter by category or severity, use operational analytics, assign next steps, and keep every resolution accountable.</p>
-            <div className="access-card-foot"><span>THE ADMIN WORKSPACE</span><span className="coming-soon">COMING IN NEXT PHASE</span></div>
+          <article className="portal-card admin-card" id="admin" data-reveal>
+            <div className="portal-top"><span>02 / FOR CITY TEAMS</span><span className="portal-icon"><ShieldCheck size={20} /></span></div>
+            <div className="portal-art admin-art"><div className="admin-dashboard-art"><div className="admin-art-sidebar"><i /><i /><i /><i /></div><div className="admin-art-main"><span>OPERATIONS OVERVIEW</span><div className="admin-art-metrics"><i /><i /><i /></div><div className="admin-art-list"><i /><i /><i /></div></div></div></div>
+            <h3>The admin workspace</h3><p>Review reports, manage status changes, record rejection reasons, and monitor issue trends.</p>
+            <span className="portal-status">ADMIN WORKSPACE · NEXT PHASE</span>
           </article>
         </div>
-        <div className="access-note reveal"><span className="access-note-dot" /> The public landing page is the first step. Citizen and admin workflows are planned next.</div>
       </div>
     </section>
   );
@@ -415,91 +300,82 @@ function AccessSection() {
 function Footer() {
   return (
     <footer className="site-footer">
-      <div className="container footer-main">
-        <div className="footer-brand-block">
-          <a className="brand brand-footer" href="#top"><span className="brand-mark"><Activity size={17} strokeWidth={2.5} /></span><span>CIVIC<span className="brand-slash">/</span>SIGNAL</span></a>
-          <p>A more human way to make your city better.</p>
-        </div>
-        <div className="footer-links">
-          <a href="#how-it-works">How it works <ArrowUpRight size={14} /></a>
-          <a href="#issues">Reportable issues <ArrowUpRight size={14} /></a>
-          <a href="#transparency">Transparency <ArrowUpRight size={14} /></a>
-        </div>
-        <div className="footer-mark">CITY<br />LIFE,<br /><span>BETTER.</span></div>
+      <div className="container footer-top">
+        <div><Brand footer /><p>A clearer connection between citizens and city services.</p></div>
+        <div className="footer-message">CITIES MOVE<br /><span>WHEN PEOPLE DO.</span></div>
       </div>
-      <div className="container footer-bottom"><span>© 2026 CIVIC / SIGNAL · CONCEPT LANDING PAGE</span><span>DESIGNED FOR PEOPLE, BUILT FOR CITIES.</span><a href="#top">BACK TO TOP ↑</a></div>
+      <div className="container footer-bottom"><span>© 2026 CIVIC / SIGNAL · SMART CITY COMPLAINT PLATFORM</span><a href="#top">BACK TO TOP ↑</a></div>
     </footer>
   );
 }
 
 export default function App() {
+  const rootRef = useRef(null);
+
   useEffect(() => {
-    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduceMotion) return undefined;
 
-    if (!prefersReducedMotion) {
-      const lenis = new Lenis({
-        duration: 1.12,
-        smoothWheel: true,
-        wheelMultiplier: 0.9,
-        touchMultiplier: 1.4,
-      });
+    const lenis = new Lenis({ duration: 1.05, smoothWheel: true, wheelMultiplier: 0.9, touchMultiplier: 1.3 });
+    const raf = (time) => lenis.raf(time * 1000);
+    lenis.on("scroll", ScrollTrigger.update);
+    gsap.ticker.add(raf);
+    gsap.ticker.lagSmoothing(0);
 
-      lenis.on("scroll", ScrollTrigger.update);
-      const syncScroll = (time) => lenis.raf(time * 1000);
-      gsap.ticker.add(syncScroll);
-      gsap.ticker.lagSmoothing(0);
-
+    const context = gsap.context(() => {
       const intro = gsap.timeline({ defaults: { ease: "power3.out" } });
       intro
-        .fromTo(".hero-eyebrow", { y: 14, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.6 })
-        .fromTo(".hero-title .title-line", { yPercent: 115, rotate: 2 }, { yPercent: 0, rotate: 0, duration: 0.9, stagger: 0.12 }, "-=0.25")
-        .fromTo(".hero-description, .hero-actions, .hero-footnote", { y: 18, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.7, stagger: 0.12 }, "-=0.45")
-        .fromTo(".hero-visual-wrap", { y: 30, autoAlpha: 0, scale: 0.985 }, { y: 0, autoAlpha: 1, scale: 1, duration: 1 }, "-=0.8");
+        .from(".hero-eyebrow", { y: 16, autoAlpha: 0, duration: 0.55 })
+        .from(".hero-title .hero-line", { yPercent: 115, rotate: 1.5, duration: 0.82, stagger: 0.12 }, "-=0.22")
+        .from(".hero-copy, .hero-actions, .hero-assurance", { y: 18, autoAlpha: 0, duration: 0.62, stagger: 0.1 }, "-=0.45")
+        .from(".hero-visual", { y: 25, autoAlpha: 0, scale: 0.985, duration: 0.9 }, "-=0.7");
 
       gsap.utils.toArray("[data-reveal]").forEach((element) => {
-        gsap.fromTo(element, { y: 28, autoAlpha: 0 }, {
-          y: 0,
-          autoAlpha: 1,
-          duration: 0.75,
+        gsap.from(element, {
+          y: 28,
+          autoAlpha: 0,
+          duration: 0.72,
           ease: "power2.out",
           scrollTrigger: { trigger: element, start: "top 88%", once: true },
         });
       });
 
-      gsap.fromTo(".map-route", { strokeDashoffset: 360 }, {
-        strokeDashoffset: 0,
-        duration: 2.1,
-        ease: "power2.inOut",
-        delay: 0.6,
+      gsap.from(".trust-item", {
+        y: 16,
+        autoAlpha: 0,
+        duration: 0.6,
+        stagger: 0.12,
+        scrollTrigger: { trigger: ".trust-strip", start: "top 85%", once: true },
       });
 
-      gsap.to(".map-pin-one", { y: -8, duration: 1.7, repeat: -1, yoyo: true, ease: "sine.inOut" });
-      gsap.to(".map-pin-two", { y: -6, duration: 2.1, repeat: -1, yoyo: true, ease: "sine.inOut", delay: 0.3 });
-      gsap.to(".map-pin-three", { y: -7, duration: 1.9, repeat: -1, yoyo: true, ease: "sine.inOut", delay: 0.6 });
+      gsap.fromTo(".map-route", { strokeDashoffset: 520 }, { strokeDashoffset: 0, duration: 2, ease: "power2.inOut", delay: 0.6 });
+      gsap.to(".map-marker", { y: -7, duration: 1.6, repeat: -1, yoyo: true, stagger: 0.24, ease: "sine.inOut" });
+      gsap.to(".floating-report-card", { y: -8, duration: 3.2, repeat: -1, yoyo: true, ease: "sine.inOut" });
+    }, rootRef);
 
-      return () => {
-        gsap.ticker.remove(syncScroll);
-        lenis.destroy();
-        ScrollTrigger.getAll().forEach((trigger) => trigger.kill());
-      };
-    }
+    requestAnimationFrame(() => ScrollTrigger.refresh());
 
-    return undefined;
+    return () => {
+      context.revert();
+      gsap.ticker.remove(raf);
+      lenis.destroy();
+      ScrollTrigger.getAll().forEach((trigger) => trigger.kill());
+    };
   }, []);
 
   return (
-    <>
+    <div ref={rootRef} className="app-shell">
       <Header />
       <main>
         <Hero />
-        <IntroSection />
-        <IssueSection />
-        <ProcessSection />
-        <TransparencySection />
-        <IntelligenceSection />
-        <AccessSection />
+        <TrustStrip />
+        <IssuesSection />
+        <StepsSection />
+        <TrackingSection />
+        <SmartReportingSection />
+        <PortalsSection />
       </main>
       <Footer />
-    </>
+    </div>
   );
 }

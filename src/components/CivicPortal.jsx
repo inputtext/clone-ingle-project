@@ -144,14 +144,14 @@ function PortalSidebar({ session, page, navigate, onLogout, unread }) {
       </nav>
       <div className="cp-sidebar-bottom">
         <div className="cp-demo-label"><span /> LOCAL DEMO</div>
-        <div className="cp-user-mini"><span className="cp-avatar">{(session.name || "C").slice(0, 1).toUpperCase()}</span><span><b>{session.name}</b><small>{session.role === "admin" ? "Municipal officer" : "Citizen account"}</small></span></div>
+        <div className="cp-user-mini"><span className="cp-avatar">{(session.name || "C").slice(0, 1).toUpperCase()}</span><button className="cp-icon-button cp-signout" onClick={onLogout} aria-label="Sign out"><LogOut size={15} /></button><span><b>{session.name}</b><small>{session.role === "admin" ? "Municipal officer" : "Citizen account"}</small></span></div>
         <button className="cp-logout" onClick={onLogout}><LogOut size={15} /> Sign out</button>
       </div>
     </aside>
   );
 }
 
-function PortalTopbar({ session, title, unread, navigate }) {
+function PortalTopbar({ session, title, unread, navigate, onLogout }) {
   return (
     <div className="cp-topbar">
       <div><span className="cp-topbar-overline">{session.role === "admin" ? "MUNICIPAL WORKSPACE" : "CITIZEN WORKSPACE"}</span><strong>{title}</strong></div>
@@ -642,7 +642,17 @@ export default function CivicPortal({ path, navigate }) {
   let page = "citizen";
   let content;
   if (isAdmin) {
-    if (route === "admin/queue") { title = "Complaint queue"; page = "queue"; content = <ComplaintListPage reports={adminReports} session={session} navigate={navigate} admin onQuickStatus={(report, status) => updateComplaint(report, status, "")} />; }
+    if (route === "admin/queue") { title = "Complaint queue"; page = "queue"; content = <ComplaintListPage reports={adminReports} session={session} navigate={navigate} admin onQuickStatus={(report, status) => {
+        let reason = "";
+        if (status === "Rejected") {
+          reason = window.prompt("Enter the reason this complaint is being rejected:") || "";
+          if (reason.trim().length < 8) {
+            setToast("A rejection reason of at least 8 characters is required.");
+            return;
+          }
+        }
+        updateComplaint(report, status, reason.trim());
+      }} />; }
     else if (route === "admin/analytics") { title = "Analytics"; page = "analytics"; content = <AdminAnalytics reports={adminReports} />; }
     else if (route.startsWith("admin/report/")) { title = "Complaint details"; page = "admin-detail"; content = detailReport ? <ComplaintDetail report={detailReport} admin onUpdate={updateComplaint} back={() => navigate("/portal/admin/queue")} /> : <EmptyState title="Report not found" copy="This reference is not in the local complaint store." />; }
     else { title = "Operations overview"; page = "admin"; content = <AdminOverview reports={adminReports} navigate={navigate} />; }
@@ -659,7 +669,7 @@ export default function CivicPortal({ path, navigate }) {
     <div className="cp-app">
       <PortalSidebar session={session} page={page} navigate={navigate} onLogout={logout} unread={unread} />
       <div className="cp-main-shell">
-        <PortalTopbar session={session} title={title} unread={unread} navigate={navigate} />
+        <PortalTopbar session={session} title={title} unread={unread} navigate={navigate} onLogout={logout} />
         <main className="cp-main-content">
           {storageError ? <div className="cp-storage-warning"><AlertCircle size={14} /> Browser storage is full. New changes may not persist; remove a large photo and try again.</div> : null}
           {content}

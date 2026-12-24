@@ -143,7 +143,7 @@ const featureCards = [
   { id: "04", title: "Make patterns visible.", copy: "City teams can see recurring issues, urgent wards and where attention is needed.", icon: Activity, tone: "orange" },
 ];
 
-function FeatureIllustration({ index, icon: Icon }) {
+function FeatureIllustration({ index }) {
   if (index === 0) {
     return <svg viewBox="0 0 220 150" aria-hidden="true"><path d="M33 112L111 68L190 112L111 148Z" /><path d="M33 91L111 47L190 91L111 127Z" /><path d="M33 70L111 26L190 70L111 106Z" /><path d="M88 42L111 29L134 42L111 55Z" /><circle cx="111" cy="67" r="10" /><path d="M111 77V96" /></svg>;
   }
@@ -262,7 +262,7 @@ export default function SentryInspiredLanding({ navigate, appRef }) {
                 <article className="sentry-feature-card" data-sentry-reveal key={id}>
                   <div className="sentry-feature-meta"><span>{id} / 04</span><ArrowUpRight size={14}/></div>
                   <div className={"sentry-feature-art sentry-tone-"+tone}>
-                    <FeatureIllustration index={index} icon={Icon}/>
+                    <FeatureIllustration index={index}/>
                     <span className="sentry-feature-icon"><Icon size={17}/></span>
                   </div>
                   <h3>{title}</h3><p>{copy}</p>

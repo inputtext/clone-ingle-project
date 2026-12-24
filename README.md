@@ -46,3 +46,7 @@ npm run preview
 Feature direction is informed by the separate reference project's civic capabilities: photo-assisted reporting, suggested issue category and severity, reference IDs, complaint status history, rejection reasons, citizen notifications, complaint filtering, operational analytics, and an optional citizen assistant.
 
 This repository has its own visual design, typography, React implementation, and frontend architecture. No source code, templates, fonts, brand assets, or page layout are copied from the reference project.
+
+## Background treatment
+
+The original ambient glow is replaced by a pitch-black base with a custom WebGL pixel-matrix effect. Sparse purple pixel columns fall at varied speeds, with brighter violet leading pixels and a CSS pixel-grid fallback when WebGL is unavailable. The effect respects reduced-motion preferences and sits behind all content.

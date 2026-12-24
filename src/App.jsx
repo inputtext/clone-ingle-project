@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import {
   Activity,
   ArrowRight,
+  ArrowDownRight,
   ArrowUpRight,
   Bell,
   Check,
@@ -140,8 +141,167 @@ function DashboardReports({ activeTab }) {
   );
 }
 
+const demoReports = [
+  { id: "CS-0248", title: "Streetlight outage", location: "Ward 12", time: "12 min ago", status: "In progress", tone: "progress" },
+  { id: "CS-0247", title: "Missed waste collection", location: "Ward 06", time: "38 min ago", status: "Pending", tone: "pending" },
+  { id: "CS-0246", title: "Pothole on Ring Road", location: "Ward 04", time: "1 hr ago", status: "Resolved", tone: "resolved" },
+];
+
+function ComplaintTrendChart() {
+  return (
+    <svg className="civic-line-chart" viewBox="0 0 520 150" role="img" aria-label="Illustrative monthly civic complaint trends">
+      {[25, 55, 85, 115].map((y) => <line key={y} x1="34" y1={y} x2="510" y2={y} className="chart-gridline" />)}
+      <text x="3" y="28" className="chart-axis-label">400</text>
+      <text x="3" y="58" className="chart-axis-label">300</text>
+      <text x="3" y="88" className="chart-axis-label">200</text>
+      <text x="3" y="118" className="chart-axis-label">100</text>
+      <path d="M36 88 C70 80 76 45 113 58 S164 102 201 78 S250 43 284 53 S334 94 370 70 S425 37 470 44 S493 32 509 28" className="trend-path trend-blue" />
+      <path d="M36 111 C76 101 85 93 119 102 S171 123 207 97 S250 81 286 91 S333 119 370 101 S428 83 467 93 S492 79 509 74" className="trend-path trend-orange" />
+      <path d="M36 55 C70 62 84 84 119 72 S170 35 207 48 S250 74 286 62 S337 43 370 54 S429 82 467 61 S492 50 509 48" className="trend-path trend-purple" />
+      <path d="M36 122 C80 118 87 109 119 116 S170 101 207 112 S250 127 286 116 S335 102 370 111 S428 123 467 109 S492 101 509 105" className="trend-path trend-green" />
+      {["JAN","FEB","MAR","APR","MAY","JUN","JUL","AUG","SEP"].map((m, i) => <text key={m} x={39 + i * 58} y="143" className="chart-month-label">{m}</text>)}
+    </svg>
+  );
+}
+
+function CategoryBarChart() {
+  const bars = [
+    { label: "Roads", value: 88, color: "bar-orange" },
+    { label: "Waste", value: 70, color: "bar-yellow" },
+    { label: "Water", value: 56, color: "bar-green" },
+    { label: "Lights", value: 92, color: "bar-purple" },
+    { label: "Parks", value: 44, color: "bar-cyan" },
+    { label: "Other", value: 31, color: "bar-blue" },
+  ];
+  return (
+    <div className="category-bars" role="img" aria-label="Illustrative complaints by category">
+      <div className="category-bar-grid"><span>400</span><span>300</span><span>200</span><span>100</span></div>
+      <div className="category-bar-list">
+        {bars.map((bar) => (
+          <div className="category-bar-item" key={bar.label}>
+            <div className="category-bar-track"><i className={bar.color} style={{ height: bar.value + "%" }} /></div>
+            <span>{bar.label}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function RecentReportsCard() {
+  return (
+    <section className="demo-card recent-card">
+      <div className="demo-card-heading"><div><span className="demo-kicker">LIVE QUEUE</span><h4>Recent reports</h4></div><span className="demo-icon-button"><ArrowUpRight size={12} /></span></div>
+      <div className="recent-report-list">
+        {demoReports.map((report) => (
+          <div className="recent-report-row" key={report.id}>
+            <span className={"recent-report-icon recent-" + report.tone}><MapPin size={14} /></span>
+            <span className="recent-report-copy"><b>{report.title}</b><small>{report.id} · {report.location}</small><small>{report.time}</small></span>
+            <span className={"mini-status mini-" + report.tone}>{report.status}</span>
+          </div>
+        ))}
+      </div>
+      <div className="recent-card-foot"><span>128 reports received today</span><ArrowRight size={11} /></div>
+    </section>
+  );
+}
+
+function SeverityCard() {
+  return (
+    <section className="demo-card severity-card">
+      <div className="demo-card-heading"><div><span className="demo-kicker">CITY-WIDE MONITOR</span><h4>Severity mix</h4></div><span className="demo-icon-button"><ArrowUpRight size={12} /></span></div>
+      <div className="severity-gauge-wrap">
+        <div className="severity-gauge"><div className="severity-gauge-inner"><strong>82</strong><span>HEALTH INDEX</span></div></div>
+      </div>
+      <div className="severity-legend">
+        <span><i className="severity-low" /> Low <b>44%</b></span>
+        <span><i className="severity-medium" /> Medium <b>38%</b></span>
+        <span><i className="severity-high" /> High <b>14%</b></span>
+        <span><i className="severity-critical" /> Critical <b>4%</b></span>
+      </div>
+    </section>
+  );
+}
+
+function ActivityFeedCard() {
+  return (
+    <section className="demo-card activity-card">
+      <div className="demo-card-heading"><div><span className="demo-kicker">ACROSS THE CITY</span><h4>Latest activity</h4></div><span className="demo-icon-button"><ArrowUpRight size={12} /></span></div>
+      <div className="activity-feed">
+        <div className="activity-feed-row"><span className="feed-avatar avatar-blue"><Check size={12} /></span><span><b>Road repair marked resolved</b><small>Ward 04 field team · CS-0246</small></span><time>09:42</time></div>
+        <div className="activity-feed-row"><span className="feed-avatar avatar-orange"><MessageSquareText size={12} /></span><span><b>New sanitation report submitted</b><small>Citizen report · Ward 06</small></span><time>09:18</time></div>
+        <div className="activity-feed-row"><span className="feed-avatar avatar-purple"><Activity size={12} /></span><span><b>Lighting crew assigned</b><small>Municipal operations · Ward 12</small></span><time>08:56</time></div>
+      </div>
+    </section>
+  );
+}
+
+function DashboardOverview() {
+  return (
+    <div className="civic-dashboard-grid">
+      <section className="demo-card total-card">
+        <div className="total-copy"><span className="demo-kicker">CITY-WIDE REPORTS · DEMO DATA</span><h4>Total civic reports</h4><strong>3,482</strong><span className="total-change"><i>↗</i> 12.8% <small>compared with last month</small></span></div>
+        <div className="total-art" aria-hidden="true"><div className="total-art-ring ring-one" /><div className="total-art-ring ring-two" /><div className="total-art-core"><Activity size={42} /></div><span className="total-art-orb orb-one" /><span className="total-art-orb orb-two" /></div>
+        <div className="total-foot"><span>REPORTS ACROSS 08 WARDS</span><span>UPDATED JUST NOW <i /></span></div>
+      </section>
+      <RecentReportsCard />
+      <section className="demo-card trend-card">
+        <div className="demo-card-heading"><div><span className="demo-kicker">JAN — SEP 2026</span><h4>Complaint activity</h4></div><span className="chart-legend"><i className="legend-submitted" /> Submitted <i className="legend-resolved" /> Resolved</span></div>
+        <ComplaintTrendChart />
+        <div className="trend-summary"><span><b>+18.6%</b> reports received</span><span><b>75.8%</b> resolution rate</span><span><b>−11.2%</b> open backlog</span></div>
+      </section>
+      <section className="demo-card category-card">
+        <div className="demo-card-heading"><div><span className="demo-kicker">REPORT BREAKDOWN</span><h4>Issues by category</h4></div><span className="demo-icon-button"><ArrowUpRight size={12} /></span></div>
+        <CategoryBarChart />
+      </section>
+      <ActivityFeedCard />
+      <SeverityCard />
+    </div>
+  );
+}
+
+function DashboardReportsView() {
+  return (
+    <div className="demo-card reports-view">
+      <div className="demo-card-heading"><div><span className="demo-kicker">CITIZEN SUBMISSIONS</span><h4>Complaint registry</h4></div><span className="reports-count">1,284 THIS MONTH</span></div>
+      <div className="reports-view-table">
+        <div className="reports-view-head"><span>REFERENCE</span><span>ISSUE</span><span>WARD</span><span>STATUS</span></div>
+        {demoReports.concat([
+          { id: "CS-0245", title: "Blocked storm drain", location: "Ward 02", status: "In progress", tone: "progress" },
+          { id: "CS-0244", title: "Park maintenance", location: "Ward 09", status: "Pending", tone: "pending" },
+          { id: "CS-0243", title: "Water supply disruption", location: "Ward 03", status: "Resolved", tone: "resolved" },
+        ]).map((report) => (
+          <div className="reports-view-row" key={report.id}><b>{report.id}</b><span>{report.title}</span><span>{report.location}</span><span className={"mini-status mini-" + report.tone}>{report.status}</span></div>
+        ))}
+      </div>
+      <div className="reports-view-foot">Sample registry · Records are illustrative and not connected to a backend.</div>
+    </div>
+  );
+}
+
+function DashboardInsightsView() {
+  return (
+    <div className="insights-view">
+      <section className="demo-card insights-wide"><div className="demo-card-heading"><div><span className="demo-kicker">SERVICE PERFORMANCE</span><h4>Monthly complaint activity</h4></div><span className="reports-count">2026 SAMPLE</span></div><ComplaintTrendChart /><div className="trend-summary"><span><b>3,482</b> submitted</span><span><b>2,641</b> resolved</span><span><b>841</b> open / active</span></div></section>
+      <section className="demo-card insights-side"><div className="demo-card-heading"><div><span className="demo-kicker">CATEGORY MIX</span><h4>Issue distribution</h4></div></div><CategoryBarChart /></section>
+      <section className="demo-card insights-bottom"><div className="demo-card-heading"><div><span className="demo-kicker">PRIORITY OVERVIEW</span><h4>Severity mix</h4></div></div><SeverityCard /></section>
+    </div>
+  );
+}
+
+function DashboardActivityView() {
+  return (
+    <div className="activity-view">
+      <ActivityFeedCard />
+      <RecentReportsCard />
+      <section className="demo-card activity-note"><span className="demo-kicker">DEMO ACTIVITY STREAM</span><strong>Every update has a trail.</strong><p>In the live platform, citizens will see status changes and municipal notes against their own complaint reference.</p><span className="activity-note-tag"><Bell size={11} /> Notifications planned for next phase</span></section>
+    </div>
+  );
+}
+
 function LaptopDashboard() {
   const [activeTab, setActiveTab] = useState("Overview");
+  const tabs = ["Overview", "Reports", "Insights", "Activity"];
 
   return (
     <div className="laptop-stage" data-laptop>
@@ -149,60 +309,23 @@ function LaptopDashboard() {
         <div className="laptop-camera"><i /></div>
         <div className="laptop-screen">
           <div className="dashboard-app">
-            <aside className="dashboard-sidebar">
-              <div className="dashboard-brand"><span><Activity size={13} /></span><b>CIVIC<span>/</span>SIGNAL</b></div>
-              <span className="sidebar-label">WORKSPACE</span>
-              <button type="button" className={activeTab === "Overview" ? "sidebar-link sidebar-link-active" : "sidebar-link"} onClick={() => setActiveTab("Overview")}><LayoutDashboard size={14} />Overview</button>
-              <button type="button" className={activeTab === "Reports" ? "sidebar-link sidebar-link-active" : "sidebar-link"} onClick={() => setActiveTab("Reports")}><MessageSquareText size={14} />Reports <span className="sidebar-count">12</span></button>
-              <button type="button" className={activeTab === "Analytics" ? "sidebar-link sidebar-link-active" : "sidebar-link"} onClick={() => setActiveTab("Analytics")}><Activity size={14} />Analytics</button>
-              <div className="sidebar-bottom">
-                <span className="sidebar-label">PREFERENCES</span>
-                <span className="sidebar-utility"><Settings2 size={13} /> Settings</span>
-                <div className="sidebar-user"><span className="user-avatar">MC</span><span><b>Municipal team</b><small>Demo workspace</small></span><ChevronDown size={12} /></div>
-              </div>
-            </aside>
-            <section className="dashboard-main">
-              <div className="dashboard-topbar">
-                <div className="breadcrumbs">Workspace <span>/</span> {activeTab}</div>
-                <div className="dashboard-top-actions"><span className="demo-indicator"><i /> DEMO DATA</span><button type="button" aria-label="Search"><Search size={14} /></button><button type="button" aria-label="Notifications"><Bell size={14} /></button><span className="admin-avatar">A</span></div>
-              </div>
-              <div className="dashboard-content">
-                <div className="dashboard-welcome"><div><span className="screen-overline">THURSDAY, 24 DECEMBER 2026</span><h3>{activeTab === "Overview" ? "City overview" : activeTab === "Reports" ? "Complaint registry" : "City performance"}</h3><p>Here's what's happening across your city today.</p></div><button type="button" className="dashboard-filter">Last 30 days <ChevronDown size={12} /></button></div>
-                {activeTab === "Overview" ? (
-                  <>
-                    <div className="dashboard-metrics">
-                      <div className="metric-card"><span>Total reports <MessageSquareText size={13} /></span><strong>1,284</strong><small><b>+12.8%</b> from last month</small></div>
-                      <div className="metric-card"><span>Resolved <Check size={13} /></span><strong>876</strong><small><b>68.2%</b> resolution rate</small></div>
-                      <div className="metric-card"><span>In progress <Activity size={13} /></span><strong>264</strong><small>Across 08 wards</small></div>
-                      <div className="metric-card"><span>Pending <Clock3 size={13} /></span><strong>144</strong><small>Awaiting review</small></div>
-                    </div>
-                    <div className="dashboard-lower">
-                      <DashboardReports activeTab={activeTab} />
-                      <div className="dashboard-map-card"><div className="map-card-head"><span>REPORT LOCATIONS</span><button type="button">View map <ArrowUpRight size={11} /></button></div><DashboardMap /><div className="map-card-foot"><span><i /> Active locations</span><b>08 WARDS</b></div></div>
-                    </div>
-                  </>
-                ) : (
-                  <>
-                    <div className="dashboard-metrics dashboard-metrics-compact">
-                      <div className="metric-card"><span>Total reports <MessageSquareText size={13} /></span><strong>1,284</strong><small>All submissions</small></div>
-                      <div className="metric-card"><span>Needs review <Clock3 size={13} /></span><strong>144</strong><small>Awaiting action</small></div>
-                      <div className="metric-card"><span>Resolved <Check size={13} /></span><strong>876</strong><small>Closed reports</small></div>
-                    </div>
-                    <DashboardReports activeTab={activeTab} />
-                  </>
-                )}
-                <div className="dashboard-disclaimer">Illustrative interface · all figures and records are sample data.</div>
-              </div>
-            </section>
+            <div className="dashboard-topbar">
+              <div className="dashboard-brand"><span><Activity size={14} /></span><b>CIVIC<span>/</span>SIGNAL</b></div>
+              <nav className="dashboard-tabs" aria-label="Dashboard preview tabs">
+                {tabs.map((tab) => <button key={tab} type="button" className={activeTab === tab ? "dashboard-tab dashboard-tab-active" : "dashboard-tab"} onClick={() => setActiveTab(tab)}>{tab}</button>)}
+              </nav>
+              <div className="dashboard-top-actions"><span className="demo-indicator"><i /> DEMO DATA</span><button type="button" aria-label="Settings"><Settings2 size={13} /></button><button type="button" aria-label="Notifications"><Bell size={13} /></button><span className="admin-avatar">MC</span></div>
+            </div>
+            <div className="dashboard-content">
+              <div className="dashboard-welcome"><div><span className="screen-overline">THURSDAY, 24 DECEMBER 2026 · NAGPUR</span><h3>{activeTab === "Overview" ? "City overview" : activeTab === "Reports" ? "Complaint registry" : activeTab === "Insights" ? "Service insights" : "Activity stream"}</h3></div><span className="dashboard-period"><span /> LIVE PREVIEW</span></div>
+              {activeTab === "Overview" ? <DashboardOverview /> : activeTab === "Reports" ? <DashboardReportsView /> : activeTab === "Insights" ? <DashboardInsightsView /> : <DashboardActivityView />}
+              <div className="dashboard-disclaimer">Illustrative civic data · sample records only · not connected to a live municipal system.</div>
+            </div>
           </div>
         </div>
       </div>
       <div className="laptop-hinge" />
-      <div className="laptop-base">
-        <div className="laptop-keyboard" />
-        <div className="laptop-trackpad" />
-        <div className="laptop-notch" />
-      </div>
+      <div className="laptop-base"><div className="laptop-keyboard" /><div className="laptop-trackpad" /><div className="laptop-notch" /></div>
       <div className="laptop-shadow" />
     </div>
   );

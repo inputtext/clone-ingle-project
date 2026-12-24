@@ -679,6 +679,7 @@ body { font-family: "Sora", sans-serif !important; }
   .recent-report-icon svg { width: 9px; height: 9px; }
   .trend-path { stroke-width: 4; }
   .severity-gauge { width: 75px; height: 75px; }
+  .severity-gauge-inner { top: 34px; }
   .severity-gauge-wrap { min-height: 39px; }
   .severity-gauge-inner strong { font-size: 12px; }
   .severity-legend { gap: 2px 4px; }
@@ -718,6 +719,7 @@ body { font-family: "Sora", sans-serif !important; }
   .activity-feed-row b { font-size: 3.5px; }
   .activity-feed-row small,.activity-feed-row time { font-size: 3px; }
   .severity-gauge { width: 50px; height: 50px; }
+  .severity-gauge-inner { top: 22px; }
   .severity-gauge-wrap { min-height: 25px; }
   .severity-gauge-inner strong { font-size: 8px; }
   .severity-gauge-inner span { font-size: 3px; }

@@ -84,3 +84,7 @@ This phase deliberately uses the existing React + Vite + browser APIs only. Acco
 - Colour changes use short background, text, border and shadow transitions; layout and geometry are not animated.
 - The laptop's embedded operations dashboard remains dark in light mode as a deliberate product-preview treatment.
 - Respects `prefers-reduced-motion`.
+
+
+### Demo entry and admin review
+Both Citizen demo and Admin demo can now be selected from either portal sign-in screen. The admin overview includes an action-required complaint review panel with direct links to report details. The public landing header keeps its report CTA uncluttered; theme switching remains in the auth and signed-in workspaces.

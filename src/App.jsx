@@ -472,13 +472,11 @@ export default function App() {
     const context = gsap.context(() => {
       const hero = gsap.timeline({ defaults: { ease: "power3.out" } });
       hero
-        .from(".hero-eyebrow", { y: 15, autoAlpha: 0, duration: 0.55 })
-        .from(".hero-title .headline-line", { yPercent: 110, rotate: 1.5, duration: 0.8, stagger: 0.12 }, "-=0.2")
-        .from(".hero-description, .hero-actions, .hero-trust", { y: 16, autoAlpha: 0, duration: 0.6, stagger: 0.11 }, "-=0.4")
-        .from(".laptop-caption", { y: 12, autoAlpha: 0, duration: 0.5 }, "-=0.25")
-        .from(".laptop-stage", { y: 55, rotateX: 5, scale: 0.965, autoAlpha: 0, transformOrigin: "50% 90%", duration: 1.15 }, "-=0.18")
-        .from(".metric-card", { y: 13, autoAlpha: 0, stagger: 0.08, duration: 0.42 }, "-=0.55")
-        .from(".report-row", { x: -10, autoAlpha: 0, stagger: 0.08, duration: 0.35 }, "-=0.45");
+        .from(".hero-title .headline-line", { yPercent: 110, rotate: 1.5, duration: 0.82, stagger: 0.13 })
+        .from(".hero-description", { y: 14, autoAlpha: 0, duration: 0.58 }, "-=0.35")
+        .from(".hero-actions > *", { y: 14, autoAlpha: 0, duration: 0.5, stagger: 0.12 }, "-=0.3")
+        .from(".laptop-stage", { y: 42, rotateX: 4, scale: 0.975, autoAlpha: 0, transformOrigin: "50% 90%", duration: 1.1 }, "-=0.05")
+        .from(".civic-dashboard-grid > .demo-card", { y: 12, autoAlpha: 0, stagger: 0.07, duration: 0.38 }, "-=0.48");
 
       gsap.utils.toArray("[data-reveal]").forEach((element) => {
         gsap.from(element, {

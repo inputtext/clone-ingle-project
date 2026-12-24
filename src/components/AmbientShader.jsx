@@ -1,32 +1,46 @@
 import { useEffect, useRef } from "react";
 
-const vertexSource = "attribute vec2 a_position;\nvoid main(){ gl_Position = vec4(a_position, 0.0, 1.0); }";
+const vertexSource = [
+  "attribute vec2 a_position;",
+  "void main() {",
+  "  gl_Position = vec4(a_position, 0.0, 1.0);",
+  "}"
+].join("\n");
 
 const fragmentSource = [
   "precision highp float;",
   "uniform vec2 u_resolution;",
   "uniform float u_time;",
-  "float field(vec2 p, vec2 center, float strength){ vec2 d=p-center; return exp(-dot(d,d)*strength); }",
-  "void main(){",
-  "  vec2 uv=gl_FragCoord.xy/u_resolution.xy;",
-  "  vec2 p=(uv-0.5)*vec2(u_resolution.x/u_resolution.y,1.0);",
-  "  float t=u_time*0.12;",
-  "  vec2 blueA=vec2(sin(t*0.8)*0.48-0.28,cos(t*0.65)*0.32+0.12);",
-  "  vec2 blueB=vec2(cos(t*0.53)*0.55+0.25,sin(t*0.75)*0.28-0.18);",
-  "  vec2 violet=vec2(sin(t*0.42+2.0)*0.45,cos(t*0.6+1.2)*0.28);",
-  "  vec2 cyan=vec2(cos(t*0.36+2.5)*0.52,sin(t*0.49+0.8)*0.3);",
-  "  float b1=field(p,blueA,3.1);",
-  "  float b2=field(p,blueB,3.8);",
-  "  float v1=field(p,violet,4.6);",
-  "  float c1=field(p,cyan,5.0);",
-  "  vec3 color=vec3(0.008,0.012,0.026);",
-  "  color+=vec3(0.07,0.18,0.72)*b1;",
-  "  color+=vec3(0.22,0.12,0.68)*v1;",
-  "  color+=vec3(0.02,0.32,0.48)*c1;",
-  "  color+=vec3(0.06,0.12,0.36)*b2;",
-  "  float vignette=1.0-smoothstep(0.12,1.15,length(p*vec2(0.85,1.1)));",
-  "  color*=0.62+vignette*0.38;",
-  "  gl_FragColor=vec4(color,1.0);",
+  "float hash(vec2 p) {",
+  "  return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453);",
+  "}",
+  "void main() {",
+  "  vec2 pixelSize = vec2(7.0, 9.0);",
+  "  vec2 pixelPosition = vec2(gl_FragCoord.x, u_resolution.y - gl_FragCoord.y);",
+  "  vec2 cell = floor(pixelPosition / pixelSize);",
+  "  vec2 cellUv = fract(pixelPosition / pixelSize);",
+  "  float rows = floor(u_resolution.y / pixelSize.y);",
+  "  float columnSeed = hash(vec2(cell.x, 17.0));",
+  "  float columnActive = step(0.82, hash(vec2(cell.x, 4.0)));",
+  "  float trailLength = mix(7.0, 21.0, hash(vec2(cell.x, 9.0)));",
+  "  float fallSpeed = mix(5.0, 11.0, hash(vec2(cell.x, 13.0)));",
+  "  float cycleLength = rows + trailLength + 2.0;",
+  "  float head = mod(u_time * fallSpeed + columnSeed * cycleLength, cycleLength);",
+  "  float behindHead = head - cell.y;",
+  "  float inTrail = step(0.0, behindHead) * step(behindHead, trailLength);",
+  "  float trailFade = 1.0 - behindHead / trailLength;",
+  "  float symbolOn = step(0.42, hash(cell + vec2(floor(u_time * 0.18), 0.0)));",
+  "  float pixelShape = step(0.12, cellUv.x) * step(cellUv.x, 0.88) * step(0.12, cellUv.y) * step(cellUv.y, 0.88);",
+  "  float matrixPixel = columnActive * inTrail * symbolOn * pixelShape;",
+  "  float trailLight = matrixPixel * (0.18 + trailFade * 0.58);",
+  "  float headLight = columnActive * step(0.0, behindHead) * (1.0 - step(1.25, behindHead)) * pixelShape;",
+  "  float sparkleSeed = hash(cell + vec2(floor(u_time * 0.7), 31.0));",
+  "  float sparkle = step(0.997, sparkleSeed) * pixelShape * 0.42;",
+  "  vec3 color = vec3(0.0);",
+  "  color += vec3(0.17, 0.035, 0.34) * trailLight;",
+  "  color += vec3(0.52, 0.25, 0.92) * headLight * 0.72;",
+  "  color += vec3(0.32, 0.13, 0.62) * sparkle;",
+  "  gl_FragColor = vec4(color, 1.0);",
   "}"
 ].join("\n");
 
@@ -62,6 +76,7 @@ export default function AmbientShader() {
     }
 
     let program;
+    let buffer;
     let frameId = 0;
     let disposed = false;
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -84,9 +99,9 @@ export default function AmbientShader() {
       gl.deleteShader(fragmentShader);
       gl.useProgram(program);
 
-      const buffer = gl.createBuffer();
+      buffer = gl.createBuffer();
       gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
-      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1,1,-1,-1,1,1,1]), gl.STATIC_DRAW);
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
 
       const position = gl.getAttribLocation(program, "a_position");
       gl.enableVertexAttribArray(position);
@@ -130,6 +145,7 @@ export default function AmbientShader() {
     } catch {
       canvas.classList.add("shader-fallback");
       if (program) gl.deleteProgram(program);
+      if (buffer) gl.deleteBuffer(buffer);
       return undefined;
     }
   }, []);

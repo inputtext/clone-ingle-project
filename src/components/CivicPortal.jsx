@@ -11,6 +11,7 @@ import {
   savePortalSession, suggestComplaintDetails, unreadNotificationCount,
 } from "../lib/civic-store.js";
 import "../portal.css";
+import ThemeToggle from "./ThemeToggle.jsx";
 
 function formatDate(value) {
   if (!value) return "—";
@@ -55,7 +56,7 @@ function Metric({ label, value, detail, icon: Icon, accent = "violet" }) {
   );
 }
 
-function PortalAuth({ mode, navigate, onLogin, onSignup, onDemoAdmin, onDemoCitizen }) {
+function PortalAuth({ mode, navigate, onLogin, onSignup, onDemoAdmin, onDemoCitizen, theme, onToggleTheme }) {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -151,7 +152,7 @@ function PortalSidebar({ session, page, navigate, onLogout, unread }) {
   );
 }
 
-function PortalTopbar({ session, title, unread, navigate, onLogout }) {
+function PortalTopbar({ session, title, unread, navigate, onLogout, theme, onToggleTheme }) {
   return (
     <div className="cp-topbar">
       <div><span className="cp-topbar-overline">{session.role === "admin" ? "MUNICIPAL WORKSPACE" : "CITIZEN WORKSPACE"}</span><strong>{title}</strong></div>
@@ -533,7 +534,7 @@ function HelperWidget({ reports }) {
   return <div className="cp-helper"><button className="cp-helper-trigger" onClick={() => setOpen(!open)}><LifeBuoy size={16} /> Civic help</button>{open ? <div className="cp-helper-panel"><div className="cp-helper-head"><span><LifeBuoy size={15} /> Civic helper</span><button onClick={() => setOpen(false)}><X size={15} /></button></div><div className="cp-helper-copy">Ask about submitting, tracking or understanding a report. Answers use the platform's built-in help guide.</div>{answer ? <div className="cp-helper-answer">{answer}</div> : null}<form onSubmit={ask}><input value={message} onChange={(e) => setMessage(e.target.value)} placeholder="How do I track a report?" required /><button aria-label="Send question"><Send size={14} /></button></form></div> : null}</div>;
 }
 
-export default function CivicPortal({ path, navigate }) {
+export default function CivicPortal({ path, navigate, theme, onToggleTheme }) {
   const [data, setData] = useState(() => loadCivicData());
   const [session, setSession] = useState(() => readPortalSession());
   const [storageError, setStorageError] = useState(false);
@@ -621,11 +622,11 @@ export default function CivicPortal({ path, navigate }) {
 
   if (!session) {
     const mode = route === "signup" ? "signup" : (isAdminRoute || route === "admin/login") ? "admin" : "login";
-    return <PortalAuth mode={mode} navigate={navigate} onLogin={login} onSignup={signup} onDemoAdmin={demoAdmin} onDemoCitizen={demoCitizen} />;
+    return <PortalAuth mode={mode} navigate={navigate} onLogin={login} onSignup={signup} onDemoAdmin={demoAdmin} onDemoCitizen={demoCitizen} theme={theme} onToggleTheme={onToggleTheme} />;
   }
 
   if (isAdminRoute && session.role !== "admin") {
-    return <div className="cp-auth-wrap"><div className="cp-auth-card"><h1>Admin access only.</h1><p>This workspace is restricted to municipal operators.</p><button className="cp-primary-button" onClick={() => navigate("/portal/citizen")}>Return to citizen workspace</button></div></div>;
+    return <div className="cp-auth-wrap"><ThemeToggle className="cp-auth-theme-toggle" theme={theme} onToggle={onToggleTheme} /><div className="cp-auth-card"><h1>Admin access only.</h1><p>This workspace is restricted to municipal operators.</p><button className="cp-primary-button" onClick={() => navigate("/portal/citizen")}>Return to citizen workspace</button></div></div>;
   }
 
   const isAdmin = session.role === "admin";
@@ -669,7 +670,7 @@ export default function CivicPortal({ path, navigate }) {
     <div className="cp-app">
       <PortalSidebar session={session} page={page} navigate={navigate} onLogout={logout} unread={unread} />
       <div className="cp-main-shell">
-        <PortalTopbar session={session} title={title} unread={unread} navigate={navigate} onLogout={logout} />
+        <PortalTopbar session={session} title={title} unread={unread} navigate={navigate} onLogout={logout} theme={theme} onToggleTheme={onToggleTheme} />
         <main className="cp-main-content">
           {storageError ? <div className="cp-storage-warning"><AlertCircle size={14} /> Browser storage is full. New changes may not persist; remove a large photo and try again.</div> : null}
           {content}

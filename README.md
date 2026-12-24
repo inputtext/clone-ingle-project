@@ -58,3 +58,19 @@ The original ambient glow is replaced by a pitch-black base with a custom WebGL 
 - Lenis is advanced by the GSAP ticker so ScrollTrigger stays synchronised.
 - GSAP animates the hero, dashboard entry, chart drawing, data bars, severity gauge, and scroll-revealed sections.
 - Animation and smooth-scroll behavior respect the user's reduced-motion preference.
+
+
+## Functional prototype
+
+The React app includes two local workspaces:
+- Citizen: create an account, sign in, submit a photo complaint, receive a reference ID, view complaint history, track a report, and read status notifications.
+- Municipal admin: review the complaint queue, search and filter reports, inspect details, update status to Pending / In Progress / Resolved / Rejected, provide a reason when rejecting, and review dashboard analytics.
+- Built-in civic helper: answers common reporting and tracking questions from a local help guide.
+- Demo data is seeded to make the admin dashboard and citizen demo usable immediately.
+
+### Demo access
+- Citizen: use **Continue as demo citizen** on the sign-in screen.
+- Admin: open **For city teams** in the site navigation, then choose **Open demo admin workspace**.
+
+### Storage and production boundary
+This phase deliberately uses the existing React + Vite + browser APIs only. Accounts, complaint records, notifications and compressed photo previews are stored in this browser's localStorage; the signed-in demo session is stored in sessionStorage. The category/severity suggestion and civic helper are local rule-based helpers, not external AI. Changes do not sync across devices or browsers. This client-side prototype is not production authentication and should not be used for sensitive personal information. A trusted server/database, access controls, secure file storage, real AI service and email provider are still required for production deployment. No backend framework or additional frontend framework was added.

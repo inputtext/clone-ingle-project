@@ -363,7 +363,7 @@ function ComplaintTable({ reports, onOpen, admin = false, onQuickStatus }) {
             <td><b>{report.category}</b><small>{report.description.slice(0, 68)}{report.description.length > 68 ? "…" : ""}</small></td>
             {admin ? <td><b>{report.citizenName}</b><small>{report.userEmail}</small></td> : null}
             <td>{report.location}</td><td><SeverityBadge severity={report.severity} /></td>
-            <td>{admin ? <select className="cp-inline-status" value={report.status} onChange={(e) => onQuickStatus(report, e.target.value)}>{STATUSES.map((status) => <option key={status}>{status}</option>)}</select> : <StatusBadge status={report.status} />}</td>
+            <td>{admin && onQuickStatus ? <select className="cp-inline-status" value={report.status} onChange={(e) => onQuickStatus(report, e.target.value)}>{STATUSES.map((status) => <option key={status}>{status}</option>)}</select> : <StatusBadge status={report.status} />}</td>
             <td>{shortDate(report.createdAt)}</td><td><button className="cp-icon-button" onClick={() => onOpen(report.id)} aria-label="Open complaint"><ArrowUpRight size={14} /></button></td>
           </tr>
         ))}</tbody>

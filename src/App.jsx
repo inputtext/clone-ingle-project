@@ -554,7 +554,7 @@ export default function App() {
           .from(".sentry-title-line", { yPercent: 105, autoAlpha: 0, duration: 0.82, stagger: 0.12 }, "-=0.18")
           .from(".sentry-hero-lead", { y: 15, autoAlpha: 0, duration: 0.56 }, "-=0.35")
           .from(".sentry-hero-actions > *", { y: 13, autoAlpha: 0, duration: 0.46, stagger: 0.12 }, "-=0.25")
-          .from(".sentry-art-svg", { y: 28, scale: 0.975, autoAlpha: 0, transformOrigin: "50% 50%", duration: 1.05 }, "-=0.25")
+          .from(".sentry-art-svg", { autoAlpha: 0, duration: 0.32 }, "-=0.25")
           .from(".sentry-hero-bottom > *", { y: 12, autoAlpha: 0, stagger: 0.1, duration: 0.45 }, "-=0.42");
 
         gsap.utils.toArray("[data-sentry-reveal]").forEach((element) => {
@@ -599,15 +599,57 @@ export default function App() {
           scrollTrigger: { trigger: ".sentry-dashboard-composition", start: "top 82%", once: true },
         });
 
-        // Animate the isometric signal artwork as separate, lightweight SVG layers.
-        gsap.to(".sentry-artwork", {
-          y: -6,
-          duration: 5.6,
-          repeat: -1,
-          yoyo: true,
-          ease: "sine.inOut",
-        });
+        // Opening assembly: each physical plane begins apart, then locks into the stack.
+        hero
+          .from(".sentry-layer-base", {
+            y: 62,
+            scale: 0.88,
+            autoAlpha: 0,
+            transformOrigin: "50% 50%",
+            duration: 0.92,
+            ease: "power3.out",
+          }, "-=0.02")
+          .from(".sentry-layer-lower", {
+            y: 88,
+            scale: 0.9,
+            autoAlpha: 0,
+            transformOrigin: "50% 50%",
+            duration: 1.02,
+            ease: "power3.out",
+          }, "-=0.58")
+          .from(".sentry-layer-upper", {
+            y: -82,
+            scale: 0.92,
+            autoAlpha: 0,
+            transformOrigin: "50% 50%",
+            duration: 1.08,
+            ease: "power3.out",
+          }, "-=0.62")
+          .from(".sentry-layer-core", {
+            y: -105,
+            scale: 0.72,
+            autoAlpha: 0,
+            transformOrigin: "50% 50%",
+            duration: 0.92,
+            ease: "back.out(1.25)",
+          }, "-=0.64")
+          .from(".sentry-connection-lines path", {
+            strokeDashoffset: 32,
+            autoAlpha: 0,
+            duration: 0.72,
+            stagger: 0.1,
+            ease: "power2.out",
+          }, "-=0.38")
+          .from(".sentry-beacon-points > circle", {
+            scale: 0.2,
+            autoAlpha: 0,
+            transformOrigin: "50% 50%",
+            stagger: 0.08,
+            duration: 0.48,
+            ease: "back.out(2.2)",
+          }, "-=0.52");
 
+        // Keep only a restrained signal pulse after the one-time layer assembly.
         gsap.to(".sentry-core-ring", {
           scale: 1.42,
           opacity: 0.16,
@@ -661,13 +703,6 @@ export default function App() {
           ease: "sine.inOut",
           transformOrigin: "50% 50%",
           transformBox: "fill-box",
-        });
-
-        gsap.to(".sentry-connection-lines", {
-          strokeDashoffset: -16,
-          duration: 4.2,
-          repeat: -1,
-          ease: "none",
         });
 
         gsap.to(".sentry-signal-beam", {

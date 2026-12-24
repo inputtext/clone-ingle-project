@@ -30,7 +30,6 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Lenis from "lenis";
 import AmbientShader from "./components/AmbientShader.jsx";
 import CivicPortal from "./components/CivicPortal.jsx";
-import ThemeToggle from "./components/ThemeToggle.jsx";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -64,7 +63,7 @@ function Brand({ footer = false }) {
   );
 }
 
-function Header({ navigate, theme, onToggleTheme }) {
+function Header({ navigate }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const closeMenu = () => setMenuOpen(false);
 
@@ -81,7 +80,7 @@ function Header({ navigate, theme, onToggleTheme }) {
           <a href="#transparency" onClick={closeMenu}>Transparency</a>
           <a href="/portal/admin/login" onClick={(event) => { event.preventDefault(); closeMenu(); navigate("/portal/admin/login"); }}>For city teams <ArrowUpRight size={13} /></a>
         </nav>
-        <div className="nav-actions"><ThemeToggle theme={theme} onToggle={onToggleTheme} /><a className="button button-dark nav-button" href="/portal/report" onClick={(event) => { event.preventDefault(); navigate("/portal/report"); }}>Make a report <ArrowUpRight size={15} /></a></div>
+        <div className="nav-actions"><a className="button button-dark nav-button" href="/portal/report" onClick={(event) => { event.preventDefault(); navigate("/portal/report"); }}>Make a report <ArrowUpRight size={15} /></a></div>
       </div>
     </header>
   );
@@ -613,7 +612,7 @@ export default function App() {
     <div className="app-shell" ref={appRef}>
       <AmbientShader />
       <div className="ambient-veil" aria-hidden="true" />
-      <Header navigate={navigate} theme={theme} onToggleTheme={toggleTheme} />
+      <Header navigate={navigate} />
       <main>
         <Hero navigate={navigate} />
         <IssuesSection />

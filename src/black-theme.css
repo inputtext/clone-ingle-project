@@ -787,3 +787,41 @@ html, body, button, a, input, textarea, select,
   .hero-title { font-size: clamp(38px, 8.8vw, 58px) !important; }
   .section-title { font-size: clamp(30px, 7vw, 44px) !important; }
 }
+
+
+/* Pitch-black matrix field with restrained purple pixel trails. */
+html, body { background: #000 !important; }
+.app-shell { background: #000 !important; isolation: isolate !important; }
+.app-shell::before { content: none !important; display: none !important; }
+.ambient-shader {
+  position: fixed !important;
+  z-index: -2 !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  opacity: 1 !important;
+  pointer-events: none !important;
+  background: #000 !important;
+}
+.ambient-veil {
+  position: fixed;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+  background: rgba(0, 0, 0, .60);
+}
+.site-header, main, .site-footer { position: relative; z-index: 1 !important; }
+.ambient-shader.shader-fallback {
+  opacity: 1 !important;
+  background-color: #000 !important;
+  background-image:
+    radial-gradient(circle, rgba(142, 72, 224, .55) 1px, transparent 1.8px),
+    radial-gradient(circle, rgba(103, 57, 180, .34) 1px, transparent 1.8px),
+    linear-gradient(90deg, transparent 0 97%, rgba(111, 63, 192, .13) 97% 100%),
+    linear-gradient(0deg, transparent 0 96%, rgba(111, 63, 192, .09) 96% 100%) !important;
+  background-size: 83px 71px, 127px 113px, 31px 31px, 31px 31px !important;
+  background-position: 9px 12px, 48px 35px, 0 0, 0 0 !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ambient-veil { background: rgba(0,0,0,.68); }
+}

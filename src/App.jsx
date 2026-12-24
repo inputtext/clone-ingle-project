@@ -478,17 +478,17 @@ export default function App() {
 
   useEffect(() => {
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const lenis = new Lenis({
-      duration: reduceMotion ? 0.15 : 1.08,
-      smoothWheel: !reduceMotion,
+    const lenis = reduceMotion ? null : new Lenis({
+      duration: 1.08,
+      smoothWheel: true,
       wheelMultiplier: 0.88,
       touchMultiplier: 1.2,
       syncTouch: false,
     });
     const onLenisScroll = () => ScrollTrigger.update();
-    const onGsapTick = (time) => lenis.raf(time * 1000);
-    lenis.on("scroll", onLenisScroll);
-    if (!reduceMotion) {
+    const onGsapTick = (time) => lenis?.raf(time * 1000);
+    lenis?.on("scroll", onLenisScroll);
+    if (lenis) {
       gsap.ticker.add(onGsapTick);
       gsap.ticker.lagSmoothing(0);
     }
@@ -551,9 +551,9 @@ export default function App() {
     return () => {
       window.cancelAnimationFrame(refreshFrame);
       context?.revert();
-      lenis.off("scroll", onLenisScroll);
-      if (!reduceMotion) gsap.ticker.remove(onGsapTick);
-      lenis.destroy();
+      lenis?.off("scroll", onLenisScroll);
+      if (lenis) gsap.ticker.remove(onGsapTick);
+      lenis?.destroy();
     };
   }, [isPortal, currentPath]);
 

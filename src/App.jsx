@@ -469,6 +469,7 @@ export default function App() {
       return "dark";
     }
   });
+  const previousThemeRef = useRef(theme);
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
@@ -483,6 +484,33 @@ export default function App() {
   function toggleTheme() {
     setTheme((current) => current === "dark" ? "light" : "dark");
   }
+
+  useEffect(() => {
+    if (previousThemeRef.current === theme) return undefined;
+    previousThemeRef.current = theme;
+
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return undefined;
+
+    const surface = document.querySelector(".app-shell, .cp-app, .cp-auth-wrap");
+    const icons = document.querySelectorAll(".theme-toggle-icon");
+    const timeline = gsap.timeline({ defaults: { overwrite: "auto" } });
+
+    if (icons.length) {
+      timeline.fromTo(icons, 
+        { rotation: -85, scale: 0.62, opacity: 0 },
+        { rotation: 0, scale: 1, opacity: 1, duration: 0.48, ease: "back.out(1.8)", stagger: 0.025, clearProps: "transform,opacity" }
+      );
+    }
+    if (surface) {
+      timeline.fromTo(surface,
+        { opacity: 0.94, y: 3 },
+        { opacity: 1, y: 0, duration: 0.3, ease: "power2.out", clearProps: "opacity,transform" },
+        0
+      );
+    }
+
+    return () => timeline.kill();
+  }, [theme, currentPath]);
 
   function navigate(to) {
     if (window.location.pathname !== to) window.history.pushState({}, "", to);

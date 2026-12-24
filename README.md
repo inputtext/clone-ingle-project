@@ -1,20 +1,21 @@
-# Civic / Signal — Smart City Complaint Platform
+# Civic / Signal
 
-An original React landing page for a citizen-first civic issue reporting platform.
+A citizen-first smart-city complaint platform concept.
 
-## Current scope
+## Current phase: landing page
 
-This first phase is **landing page only**. It introduces the product direction and previews the citizen and municipal experiences. Complaint submission, account flows, live tracking, notifications, and admin operations are not wired up yet.
+This repository contains an original React landing page. The hero places an interactive HTML/CSS laptop mockup at the centre of the page. Its demo workspace lets visitors switch between Overview, Reports, and Analytics views.
+
+The dashboard shown inside the laptop is illustrative sample data. Citizen authentication, complaint submission, admin operations, notifications, and live tracking are planned for later phases and are not connected yet.
 
 ## Stack
 
-- React
-- Vite
-- HTML5
-- CSS3
+- React + Vite
+- HTML5 and CSS3
 - GSAP + ScrollTrigger
 - Lenis smooth scrolling
 - Lucide React icons
+- Sora typography (one consistent sans-serif family)
 
 ## Run locally
 
@@ -23,7 +24,7 @@ npm install
 npm run dev
 \`\`\`
 
-Create a production build:
+Production build:
 
 \`\`\`bash
 npm run build
@@ -32,23 +33,14 @@ npm run preview
 
 ## Landing page sections
 
-- Hero and illustrated neighbourhood map
+- Centered hero with a CSS-built laptop and a real HTML dashboard preview
 - Civic issue categories
 - Three-step reporting journey
-- Transparent complaint tracking preview
-- AI-assisted report triage concept
-- Citizen and admin experience introductions
+- Citizen complaint tracking preview
+- Citizen and municipal team introductions
 
-## Product feature direction
+## Product ideas
 
-The feature direction is informed by the reference project’s product capabilities, while this repository uses its own React implementation and visual identity:
+Feature direction is informed by the separate reference project's civic capabilities: photo-assisted reporting, suggested issue category and severity, reference IDs, complaint status history, rejection reasons, citizen notifications, complaint filtering, operational analytics, and an optional citizen assistant.
 
-- Photo-assisted issue reporting
-- Suggested issue category and severity
-- Complaint reference IDs and status history
-- Citizen notifications and personal complaint history
-- Admin review, rejection reasons, and status updates
-- Complaint search, filters, and operational analytics
-- Optional citizen-facing AI assistant
-
-No source code, templates, styles, or backend architecture were copied from the reference repository.
+This repository has its own visual design, typography, React implementation, and frontend architecture. No source code, templates, fonts, brand assets, or page layout are copied from the reference project.

@@ -345,3 +345,93 @@
   .cp-back-home { top: 17px; left: 16px; }
   .cp-week-chart { height: 180px; }
 }
+
+
+/* Demo role chooser — compact, balanced and isolated to the auth card. */
+.cp-demo-options {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 9px;
+}
+.cp-demo-option {
+  display: grid;
+  min-width: 0;
+  min-height: 76px;
+  grid-template-columns: 30px minmax(0,1fr) 13px;
+  align-items: center;
+  gap: 8px;
+  padding: 10px;
+  border: 1px solid rgba(238,232,255,.11);
+  border-radius: 8px;
+  color: #cfc7dc;
+  background: rgba(255,255,255,.025);
+  text-align: left;
+  transition: border-color .18s ease,background-color .18s ease,transform .18s ease;
+}
+.cp-demo-option:hover {
+  transform: translateY(-1px);
+  border-color: rgba(168,139,255,.3);
+  background: rgba(168,139,255,.07);
+}
+.cp-demo-option > span:nth-child(2) { display: grid; min-width: 0; gap: 5px; }
+.cp-demo-option b { color: #eee9f7; font-size: 8px; font-weight: 700; }
+.cp-demo-option small { color: #827a91; font-size: 7px; line-height: 1.45; }
+.cp-demo-option > svg { color: #83769e; }
+.cp-demo-option-icon {
+  display: grid;
+  width: 30px;
+  height: 30px;
+  place-items: center;
+  border: 1px solid rgba(168,139,255,.15);
+  border-radius: 7px;
+  color: #b59aff;
+  background: rgba(168,139,255,.09);
+}
+.cp-demo-admin-icon { color: #82aaff; border-color: rgba(111,156,255,.16); background: rgba(111,156,255,.09); }
+
+/* Admin demo landing panel: surface actionable reports without entering filters first. */
+.cp-review-subtitle { margin: 5px 0 0; color: #81798e; font-size: 8px; }
+.cp-admin-review-list { display: grid; }
+.cp-admin-review-row {
+  display: grid;
+  min-width: 0;
+  grid-template-columns: 3px minmax(0,1fr) auto auto;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 2px;
+  border-top: 1px solid rgba(238,232,255,.06);
+}
+.cp-review-priority { align-self: stretch; min-height: 34px; border-radius: 9px; background: #8e78ff; }
+.cp-review-high { background: #f16b74; }
+.cp-review-medium { background: #efb94f; }
+.cp-review-low { background: #31c99a; }
+.cp-review-main { display: grid; min-width: 0; gap: 5px; }
+.cp-review-main b { overflow: hidden; color: #e8e4f0; font-size: 9px; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
+.cp-review-main small { overflow: hidden; color: #797487; font-size: 7px; text-overflow: ellipsis; white-space: nowrap; }
+.cp-review-meta { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 5px; }
+.cp-review-open {
+  display: inline-flex;
+  min-height: 31px;
+  align-items: center;
+  gap: 5px;
+  padding: 0 9px;
+  border: 1px solid rgba(168,139,255,.18);
+  border-radius: 6px;
+  color: #c3b1fa;
+  background: rgba(139,105,225,.08);
+  font-size: 8px;
+  font-weight: 700;
+}
+.cp-review-open:hover { border-color: rgba(168,139,255,.35); color: #fff; background: rgba(139,105,225,.15); }
+
+@media (max-width: 650px) {
+  .cp-demo-options { grid-template-columns: 1fr; }
+  .cp-demo-option { min-height: 62px; }
+  .cp-admin-review-row { grid-template-columns: 3px minmax(0,1fr) auto; gap: 8px; }
+  .cp-review-meta { grid-column: 2; justify-content: flex-start; }
+  .cp-review-open { grid-column: 3; grid-row: 1 / span 2; }
+}
+@media (max-width: 420px) {
+  .cp-review-open { padding: 0 7px; font-size: 7px; }
+  .cp-review-meta .cp-status,.cp-review-meta .cp-severity { min-height: 18px; padding: 0 5px; font-size: 6px; }
+}

@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from "react";
 import {
   Activity,
   ArrowRight,
-  ArrowDownRight,
   ArrowUpRight,
   Bell,
   Check,
@@ -337,34 +336,17 @@ function Hero() {
       <div className="hero-orbit hero-orbit-one" /><div className="hero-orbit hero-orbit-two" />
       <div className="container hero-container">
         <div className="hero-copy-block">
-          <div className="eyebrow hero-eyebrow"><span className="eyebrow-dot" /> A BETTER CONNECTION TO YOUR CITY</div>
           <h1 className="hero-title">
             <span className="headline-line">Make your city</span>
             <span className="headline-line">a little <em>better.</em></span>
           </h1>
-          <p className="hero-description">One place to report what needs attention, follow what happens next, and make everyday city life work better for everyone.</p>
+          <p className="hero-description">Report local issues. Track every update. Help your neighbourhood move forward.</p>
           <div className="hero-actions">
             <a href="#citizen" className="button button-dark">Explore the platform <ArrowUpRight size={16} /></a>
             <a href="#how-it-works" className="hero-text-link">See how it works <ArrowRight size={15} /></a>
           </div>
-          <div className="hero-trust"><ShieldCheck size={15} /><span>Designed for citizens. Connected to city teams.</span></div>
         </div>
-        <div className="laptop-caption"><span>THE CIVIC / SIGNAL WORKSPACE</span><span>LIVE PRODUCT PREVIEW <i /></span></div>
         <LaptopDashboard />
-        <div className="hero-bottomline"><span>REPORT LOCAL ISSUES. FOLLOW REAL PROGRESS.</span><span>SCROLL TO EXPLORE <ArrowDownRight size={13} /></span></div>
-      </div>
-    </section>
-  );
-}
-
-function FeatureBand() {
-  return (
-    <section className="feature-band">
-      <div className="container feature-band-inner">
-        <div className="feature-band-title"><span>THE BETTER CITY LOOP</span><strong>See it. Share it. Follow it.</strong></div>
-        <div className="feature-band-item"><span>01</span><b>Easy reporting</b></div>
-        <div className="feature-band-item"><span>02</span><b>Clear ownership</b></div>
-        <div className="feature-band-item"><span>03</span><b>Visible progress</b></div>
       </div>
     </section>
   );
@@ -375,13 +357,13 @@ function IssuesSection() {
     <section className="issues-section section-pad" id="issues">
       <div className="container">
         <div className="section-heading-row">
-          <div><div className="eyebrow"><span className="eyebrow-dot" /> WHAT NEEDS ATTENTION</div><h2 className="section-title">City problems don't<br />fit into <span>one category.</span></h2></div>
-          <p className="section-intro">From the road outside your home to the park around the corner, give everyday issues a clear place to go.</p>
+          <div><h2 className="section-title">Everyday issues.<br /><span>Real attention.</span></h2></div>
+          <p className="section-intro">Roads, waste, water, lighting and public spaces — all in one place.</p>
         </div>
         <div className="issue-grid">
-          {categories.map(({ title, copy, icon: Icon, tone }, index) => (
+          {categories.map(({ title, copy, icon: Icon, tone }) => (
             <article className="issue-card" data-reveal key={title}>
-              <div className="issue-card-top"><span>0{index + 1} / 06</span><ArrowUpRight size={15} /></div>
+              <div className="issue-card-top"><ArrowUpRight size={15} /></div>
               <div className={"issue-icon issue-" + tone}><Icon size={21} strokeWidth={1.8} /></div>
               <h3>{title}</h3><p>{copy}</p>
             </article>
@@ -397,8 +379,8 @@ function StepsSection() {
     <section className="steps-section section-pad" id="how-it-works">
       <div className="container">
         <div className="steps-heading">
-          <div><div className="eyebrow eyebrow-light"><span className="eyebrow-dot" /> SIMPLE BY DESIGN</div><h2 className="section-title section-title-light">From your street<br />to <span>the right team.</span></h2></div>
-          <p>A good civic process should feel clear at every step — from the first photo to the final update.</p>
+          <div><h2 className="section-title section-title-light">From your street<br />to <span>the right team.</span></h2></div>
+          <p>One clear path from report to resolution.</p>
         </div>
         <div className="steps-grid">
           {processSteps.map(({ number, title, copy, icon: Icon }) => (
@@ -418,9 +400,8 @@ function TrackingSection() {
     <section className="tracking-section section-pad" id="transparency">
       <div className="container tracking-layout">
         <div className="tracking-copy">
-          <div className="eyebrow"><span className="eyebrow-dot" /> TRANSPARENCY, BUILT IN</div>
-          <h2 className="section-title">Your report deserves a <span>clear answer.</span></h2>
-          <p>Every submission gets a reference point. Citizens can follow status changes, see why a report was rejected, and understand what happens next.</p>
+          <h2 className="section-title">Every report.<br /><span>A clear outcome.</span></h2>
+          <p>Track each complaint from submission to resolution, including status changes and rejection reasons.</p>
           <div className="tracking-points">
             <div><span><Check size={13} /></span> A unique reference ID for every complaint</div>
             <div><span><Check size={13} /></span> Status updates and citizen notifications</div>
@@ -447,18 +428,17 @@ function PortalsSection() {
   return (
     <section className="portals-section section-pad" id="citizen">
       <div className="container">
-        <div className="eyebrow"><span className="eyebrow-dot" /> ONE PLATFORM. TWO CONNECTED ROLES.</div>
-        <div className="portals-heading"><h2 className="section-title">Better together.<br /><span>Clearer at every step.</span></h2><p>A shared civic process for the people who report local issues and the teams responsible for responding.</p></div>
+        <div className="portals-heading"><h2 className="section-title">One city.<br /><span>Two workspaces.</span></h2><p>Built for residents and municipal teams.</p></div>
         <div className="portal-grid">
           <article className="portal-card" data-reveal>
-            <div className="portal-card-top"><span>01 / FOR RESIDENTS</span><span className="portal-symbol"><Users size={19} /></span></div>
-            <div className="portal-art citizen-art"><div className="citizen-art-orbit orbit-a" /><div className="citizen-art-orbit orbit-b" /><div className="citizen-art-window"><span>YOUR CIVIC SPACE</span><b>Make your voice count.</b><small>Report · Track · Stay informed</small><ArrowUpRight size={18} /></div></div>
-            <h3>Citizen experience</h3><p>Submit reports, revisit your complaint history, and get clear updates as the city responds.</p><span className="phase-label">PLANNED FOR NEXT PHASE</span>
+            <div className="portal-card-top"><span>FOR RESIDENTS</span><span className="portal-symbol"><Users size={19} /></span></div>
+            <div className="portal-art citizen-art"><div className="citizen-art-orbit orbit-a" /><div className="citizen-art-orbit orbit-b" /><div className="citizen-art-window"><b>Make your voice count.</b><ArrowUpRight size={18} /></div></div>
+            <h3>Citizen portal</h3><p>Submit reports, track progress and manage your complaint history.</p>
           </article>
           <article className="portal-card" id="admin" data-reveal>
-            <div className="portal-card-top"><span>02 / FOR CITY TEAMS</span><span className="portal-symbol"><ShieldCheck size={19} /></span></div>
+            <div className="portal-card-top"><span>FOR CITY TEAMS</span><span className="portal-symbol"><ShieldCheck size={19} /></span></div>
             <div className="portal-art admin-art"><div className="admin-mini-screen"><div className="mini-sidebar"><i /><i /><i /><i /></div><div className="mini-content"><span>OPERATIONS OVERVIEW</span><div className="mini-stats"><i /><i /><i /></div><div className="mini-lines"><i /><i /><i /></div></div></div></div>
-            <h3>Admin workspace</h3><p>Review reports, update statuses, record rejection reasons, and monitor issue trends.</p><span className="phase-label">PLANNED FOR NEXT PHASE</span>
+            <h3>Admin workspace</h3><p>Review reports, update statuses and monitor city-wide trends.</p>
           </article>
         </div>
       </div>
@@ -470,8 +450,7 @@ function Footer() {
   return (
     <footer className="site-footer">
       <div className="container footer-main">
-        <div><Brand footer /><p>A clearer connection between citizens and city services.</p></div>
-        <div className="footer-statement">A CITY THAT<br /><span>WORKS BETTER.</span></div>
+        <div><Brand footer /></div>
       </div>
       <div className="container footer-bottom"><span>© 2026 CIVIC / SIGNAL · SMART CITY COMPLAINT PLATFORM</span><a href="#top">BACK TO TOP ↑</a></div>
     </footer>
@@ -511,9 +490,8 @@ export default function App() {
         });
       });
 
-      gsap.to(".laptop-stage", { y: -7, duration: 3.6, repeat: -1, yoyo: true, ease: "sine.inOut" });
       gsap.fromTo(".dashboard-route path", { strokeDashoffset: 280 }, { strokeDashoffset: 0, duration: 2.2, ease: "power2.inOut", delay: 1.1 });
-      gsap.to(".dashboard-map-pin", { y: -4, duration: 1.5, stagger: 0.2, repeat: -1, yoyo: true, ease: "sine.inOut" });
+      gsap.to(".dashboard-map-pin", { y: -2, duration: 2.4, stagger: 0.2, repeat: -1, yoyo: true, ease: "sine.inOut" });
     }, appRef);
 
     requestAnimationFrame(() => ScrollTrigger.refresh());
@@ -531,7 +509,6 @@ export default function App() {
       <Header />
       <main>
         <Hero />
-        <FeatureBand />
         <IssuesSection />
         <StepsSection />
         <TrackingSection />

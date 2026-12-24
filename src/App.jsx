@@ -29,6 +29,7 @@ import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Lenis from "lenis";
 import AmbientShader from "./components/AmbientShader.jsx";
+import CivicPortal from "./components/CivicPortal.jsx";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -62,7 +63,7 @@ function Brand({ footer = false }) {
   );
 }
 
-function Header() {
+function Header({ navigate }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const closeMenu = () => setMenuOpen(false);
 
@@ -77,9 +78,9 @@ function Header() {
           <a href="#how-it-works" onClick={closeMenu}>How it works</a>
           <a href="#issues" onClick={closeMenu}>What to report</a>
           <a href="#transparency" onClick={closeMenu}>Transparency</a>
-          <a href="#admin" onClick={closeMenu}>For city teams <ArrowUpRight size={13} /></a>
+          <a href="/portal/admin/login" onClick={(event) => { event.preventDefault(); closeMenu(); navigate("/portal/admin/login"); }}>For city teams <ArrowUpRight size={13} /></a>
         </nav>
-        <a className="button button-dark nav-button" href="#citizen">Make a report <ArrowUpRight size={15} /></a>
+        <a className="button button-dark nav-button" href="/portal/report" onClick={(event) => { event.preventDefault(); navigate("/portal/report"); }}>Make a report <ArrowUpRight size={15} /></a>
       </div>
     </header>
   );
@@ -330,7 +331,7 @@ function LaptopDashboard() {
   );
 }
 
-function Hero() {
+function Hero({ navigate }) {
   return (
     <section className="hero-section" id="top">
       <div className="hero-orbit hero-orbit-one" /><div className="hero-orbit hero-orbit-two" />
@@ -342,7 +343,7 @@ function Hero() {
           </h1>
           <p className="hero-description">Report local issues. Track every update. Help your neighbourhood move forward.</p>
           <div className="hero-actions">
-            <a href="#citizen" className="button button-dark">Explore the platform <ArrowUpRight size={16} /></a>
+            <a href="/portal/login" className="button button-dark" onClick={(event) => { event.preventDefault(); navigate("/portal/login"); }}>Explore the platform <ArrowUpRight size={16} /></a>
             <a href="#how-it-works" className="hero-text-link">See how it works <ArrowRight size={15} /></a>
           </div>
         </div>
@@ -424,7 +425,7 @@ function TrackingSection() {
   );
 }
 
-function PortalsSection() {
+function PortalsSection({ navigate }) {
   return (
     <section className="portals-section section-pad" id="citizen">
       <div className="container">
@@ -433,12 +434,12 @@ function PortalsSection() {
           <article className="portal-card" data-reveal>
             <div className="portal-card-top"><span>FOR RESIDENTS</span><span className="portal-symbol"><Users size={19} /></span></div>
             <div className="portal-art citizen-art"><div className="citizen-art-orbit orbit-a" /><div className="citizen-art-orbit orbit-b" /><div className="citizen-art-window"><b>Make your voice count.</b><ArrowUpRight size={18} /></div></div>
-            <h3>Citizen portal</h3><p>Submit reports, track progress and manage your complaint history.</p>
+            <h3>Citizen portal</h3><p>Submit reports, track progress and manage your complaint history.</p><button className="cp-portal-launch" onClick={() => navigate("/portal/login")}>Open citizen workspace <ArrowUpRight size={14} /></button>
           </article>
           <article className="portal-card" id="admin" data-reveal>
             <div className="portal-card-top"><span>FOR CITY TEAMS</span><span className="portal-symbol"><ShieldCheck size={19} /></span></div>
             <div className="portal-art admin-art"><div className="admin-mini-screen"><div className="mini-sidebar"><i /><i /><i /><i /></div><div className="mini-content"><span>OPERATIONS OVERVIEW</span><div className="mini-stats"><i /><i /><i /></div><div className="mini-lines"><i /><i /><i /></div></div></div></div>
-            <h3>Admin workspace</h3><p>Review reports, update statuses and monitor city-wide trends.</p>
+            <h3>Admin workspace</h3><p>Review reports, update statuses and monitor city-wide trends.</p><button className="cp-portal-launch" onClick={() => navigate("/portal/admin/login")}>Open admin workspace <ArrowUpRight size={14} /></button>
           </article>
         </div>
       </div>
@@ -459,11 +460,24 @@ function Footer() {
 
 export default function App() {
   const appRef = useRef(null);
+  const [currentPath, setCurrentPath] = useState(() => window.location.pathname || "/");
+
+  function navigate(to) {
+    if (window.location.pathname !== to) window.history.pushState({}, "", to);
+    setCurrentPath(to);
+    window.scrollTo({ top: 0, behavior: "instant" });
+  }
+
+  useEffect(() => {
+    const onPopState = () => setCurrentPath(window.location.pathname || "/");
+    window.addEventListener("popstate", onPopState);
+    return () => window.removeEventListener("popstate", onPopState);
+  }, []);
+
+  const isPortal = currentPath.startsWith("/portal");
 
   useEffect(() => {
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-    // Lenis drives smooth scrolling; GSAP's ticker keeps it in sync with ScrollTrigger.
     const lenis = new Lenis({
       duration: reduceMotion ? 0.15 : 1.08,
       smoothWheel: !reduceMotion,
@@ -471,125 +485,91 @@ export default function App() {
       touchMultiplier: 1.2,
       syncTouch: false,
     });
-
     const onLenisScroll = () => ScrollTrigger.update();
     const onGsapTick = (time) => lenis.raf(time * 1000);
-
     lenis.on("scroll", onLenisScroll);
     if (!reduceMotion) {
       gsap.ticker.add(onGsapTick);
       gsap.ticker.lagSmoothing(0);
     }
 
-    const context = gsap.context(() => {
-      if (reduceMotion) return;
+    let context;
+    if (!isPortal) {
+      context = gsap.context(() => {
+        if (reduceMotion) return;
 
-      const hero = gsap.timeline({ defaults: { ease: "power3.out" } });
-      hero
-        .from(".site-header", { y: -14, autoAlpha: 0, duration: 0.55 })
-        .from(".hero-title .headline-line", { yPercent: 110, rotate: 1.5, duration: 0.82, stagger: 0.13 }, "-=0.2")
-        .from(".hero-description", { y: 14, autoAlpha: 0, duration: 0.58 }, "-=0.35")
-        .from(".hero-actions > *", { y: 14, autoAlpha: 0, duration: 0.5, stagger: 0.12 }, "-=0.3")
-        .from(".laptop-stage", { y: 42, rotateX: 4, scale: 0.975, autoAlpha: 0, transformOrigin: "50% 90%", duration: 1.1 }, "-=0.05")
-        .from(".civic-dashboard-grid > .demo-card", { y: 12, autoAlpha: 0, stagger: 0.07, duration: 0.38 }, "-=0.48");
+        const hero = gsap.timeline({ defaults: { ease: "power3.out" } });
+        hero
+          .from(".site-header", { y: -14, autoAlpha: 0, duration: 0.55 })
+          .from(".hero-title .headline-line", { yPercent: 110, rotate: 1.5, duration: 0.82, stagger: 0.13 }, "-=0.2")
+          .from(".hero-description", { y: 14, autoAlpha: 0, duration: 0.58 }, "-=0.35")
+          .from(".hero-actions > *", { y: 14, autoAlpha: 0, duration: 0.5, stagger: 0.12 }, "-=0.3")
+          .from(".laptop-stage", { y: 42, rotateX: 4, scale: 0.975, autoAlpha: 0, transformOrigin: "50% 90%", duration: 1.1 }, "-=0.05")
+          .from(".civic-dashboard-grid > .demo-card", { y: 12, autoAlpha: 0, stagger: 0.07, duration: 0.38 }, "-=0.48");
 
-      // Reveal page sections only as they enter the viewport.
-      gsap.utils.toArray("[data-reveal]").forEach((element) => {
-        gsap.from(element, {
-          y: 30,
-          autoAlpha: 0,
-          duration: 0.72,
-          ease: "power2.out",
-          scrollTrigger: {
-            trigger: element,
-            start: "top 88%",
-            once: true,
-          },
+        gsap.utils.toArray("[data-reveal]").forEach((element) => {
+          gsap.from(element, {
+            y: 30,
+            autoAlpha: 0,
+            duration: 0.72,
+            ease: "power2.out",
+            scrollTrigger: { trigger: element, start: "top 88%", once: true },
+          });
         });
-      });
 
-      // Draw the civic trend chart instead of showing every line at once.
-      gsap.utils.toArray(".civic-line-chart .trend-path").forEach((path, index) => {
-        const length = path.getTotalLength();
-        gsap.set(path, {
-          strokeDasharray: length,
-          strokeDashoffset: length,
+        gsap.utils.toArray(".civic-line-chart .trend-path").forEach((path, index) => {
+          const length = path.getTotalLength();
+          gsap.set(path, { strokeDasharray: length, strokeDashoffset: length });
+          gsap.to(path, { strokeDashoffset: 0, duration: 1.65, delay: 0.85 + index * 0.13, ease: "power2.out" });
         });
-        gsap.to(path, {
-          strokeDashoffset: 0,
-          duration: 1.65,
-          delay: 0.85 + index * 0.13,
-          ease: "power2.out",
+
+        gsap.from(".category-bar-track i", {
+          scaleY: 0, transformOrigin: "50% 100%", duration: 0.85, stagger: 0.075,
+          delay: 0.9, ease: "back.out(1.35)",
         });
-      });
+        gsap.from(".severity-gauge", {
+          autoAlpha: 0, scale: 0.82, rotate: -18, transformOrigin: "50% 100%",
+          duration: 0.9, delay: 1.05, ease: "power3.out",
+        });
+        gsap.from(".analytics-chart i", {
+          scaleY: 0, transformOrigin: "50% 100%", duration: 0.7,
+          stagger: 0.055, delay: 1.15, ease: "power2.out",
+        });
+        gsap.fromTo(".dashboard-route path", { strokeDashoffset: 280 }, {
+          strokeDashoffset: 0, duration: 2.2, ease: "power2.inOut", delay: 1.1,
+        });
+        gsap.to(".dashboard-map-pin", {
+          y: -2, duration: 2.4, stagger: 0.2, repeat: -1, yoyo: true, ease: "sine.inOut",
+        });
+      }, appRef);
+    }
 
-      // Bring analytics bars and the severity gauge into view with a short stagger.
-      gsap.from(".category-bar-track i", {
-        scaleY: 0,
-        transformOrigin: "50% 100%",
-        duration: 0.85,
-        stagger: 0.075,
-        delay: 0.9,
-        ease: "back.out(1.35)",
-      });
-
-      gsap.from(".severity-gauge", {
-        autoAlpha: 0,
-        scale: 0.82,
-        rotate: -18,
-        transformOrigin: "50% 100%",
-        duration: 0.9,
-        delay: 1.05,
-        ease: "power3.out",
-      });
-
-      gsap.from(".analytics-chart i", {
-        scaleY: 0,
-        transformOrigin: "50% 100%",
-        duration: 0.7,
-        stagger: 0.055,
-        delay: 1.15,
-        ease: "power2.out",
-      });
-
-      // The map pins stay almost still; only a restrained ambient drift remains.
-      gsap.fromTo(
-        ".dashboard-route path",
-        { strokeDashoffset: 280 },
-        { strokeDashoffset: 0, duration: 2.2, ease: "power2.inOut", delay: 1.1 }
-      );
-      gsap.to(".dashboard-map-pin", {
-        y: -2,
-        duration: 2.4,
-        stagger: 0.2,
-        repeat: -1,
-        yoyo: true,
-        ease: "sine.inOut",
-      });
-    }, appRef);
-
-    const refreshFrame = window.requestAnimationFrame(() => ScrollTrigger.refresh());
+    const refreshFrame = window.requestAnimationFrame(() => {
+      if (!isPortal) ScrollTrigger.refresh();
+    });
 
     return () => {
       window.cancelAnimationFrame(refreshFrame);
-      context.revert();
+      context?.revert();
       lenis.off("scroll", onLenisScroll);
       if (!reduceMotion) gsap.ticker.remove(onGsapTick);
       lenis.destroy();
     };
-  }, []);
+  }, [isPortal, currentPath]);
+
+  if (isPortal) return <CivicPortal path={currentPath} navigate={navigate} />;
 
   return (
     <div className="app-shell" ref={appRef}>
       <AmbientShader />
       <div className="ambient-veil" aria-hidden="true" />
-      <Header />
+      <Header navigate={navigate} />
       <main>
-        <Hero />
+        <Hero navigate={navigate} />
         <IssuesSection />
         <StepsSection />
         <TrackingSection />
-        <PortalsSection />
+        <PortalsSection navigate={navigate} />
       </main>
       <Footer />
     </div>

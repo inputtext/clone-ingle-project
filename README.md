@@ -74,3 +74,13 @@ The React app includes two local workspaces:
 
 ### Storage and production boundary
 This phase deliberately uses the existing React + Vite + browser APIs only. Accounts, complaint records, notifications and compressed photo previews are stored in this browser's localStorage; the signed-in demo session is stored in sessionStorage. The category/severity suggestion and civic helper are local rule-based helpers, not external AI. Changes do not sync across devices or browsers. This client-side prototype is not production authentication and should not be used for sensitive personal information. A trusted server/database, access controls, secure file storage, real AI service and email provider are still required for production deployment. No backend framework or additional frontend framework was added.
+
+
+## Theme system
+
+- A shared light/dark switch is available on the landing header, authentication screens, and citizen/admin workspaces.
+- The selected mode is persisted in localStorage and restored before React paints to avoid a flash on reload.
+- GSAP animates the theme icon and a restrained content settle when the user switches modes.
+- Colour changes use short background, text, border and shadow transitions; layout and geometry are not animated.
+- The laptop's embedded operations dashboard remains dark in light mode as a deliberate product-preview treatment.
+- Respects `prefers-reduced-motion`.

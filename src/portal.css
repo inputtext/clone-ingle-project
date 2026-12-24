@@ -435,3 +435,42 @@
   .cp-review-open { padding: 0 7px; font-size: 7px; }
   .cp-review-meta .cp-status,.cp-review-meta .cp-severity { min-height: 18px; padding: 0 5px; font-size: 6px; }
 }
+
+
+/* Light theme compatibility for the demo chooser and admin review panel. */
+:root[data-theme="light"] .cp-demo-option {
+  border-color: rgba(42,31,62,.11);
+  color: #534866;
+  background: #fff;
+}
+:root[data-theme="light"] .cp-demo-option:hover {
+  border-color: rgba(116,82,191,.26);
+  background: #f7f3fc;
+}
+:root[data-theme="light"] .cp-demo-option b { color: #322642; }
+:root[data-theme="light"] .cp-demo-option small { color: #82788f; }
+:root[data-theme="light"] .cp-demo-option > svg { color: #837497; }
+:root[data-theme="light"] .cp-demo-option-icon {
+  border-color: rgba(116,82,191,.15);
+  color: #7655b9;
+  background: #f1ebfa;
+}
+:root[data-theme="light"] .cp-demo-admin-icon {
+  border-color: rgba(66,105,173,.15);
+  color: #4269ad;
+  background: #edf2fc;
+}
+:root[data-theme="light"] .cp-review-subtitle { color: #81788f; }
+:root[data-theme="light"] .cp-admin-review-row { border-top-color: rgba(42,31,62,.08); }
+:root[data-theme="light"] .cp-review-main b { color: #352a47; }
+:root[data-theme="light"] .cp-review-main small { color: #81798e; }
+:root[data-theme="light"] .cp-review-open {
+  border-color: rgba(116,82,191,.17);
+  color: #6848a8;
+  background: #f2edfa;
+}
+:root[data-theme="light"] .cp-review-open:hover {
+  border-color: rgba(116,82,191,.3);
+  color: #4f347f;
+  background: #ece4f8;
+}

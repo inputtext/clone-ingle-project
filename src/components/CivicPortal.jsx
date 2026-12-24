@@ -12,7 +12,6 @@ import {
 } from "../lib/civic-store.js";
 import "../portal.css";
 import ThemeToggle from "./ThemeToggle.jsx";
-import ThemeToggle from "./ThemeToggle.jsx";
 
 function formatDate(value) {
   if (!value) return "—";

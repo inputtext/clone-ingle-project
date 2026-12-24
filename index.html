@@ -10,6 +10,14 @@
   </head>
   <body>
     <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
+    <script>
+  try {
+    const savedTheme = localStorage.getItem("civic-signal:theme");
+    const initialTheme = savedTheme === "light" ? "light" : "dark";
+    document.documentElement.dataset.theme = initialTheme;
+    document.documentElement.style.colorScheme = initialTheme;
+  } catch {}
+</script>
+<script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

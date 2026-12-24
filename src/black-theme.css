@@ -22,7 +22,7 @@
 }
 html, body { color: var(--ink) !important; background: #03050a !important; }
 body { font-family: "Sora", sans-serif !important; }
-.app-shell { position: relative; z-index: 1; isolation: isolate; overflow: clip; min-height: 100vh; background: transparent !important; }
+.app-shell { position: relative; z-index: 1; isolation: isolate; overflow: visible; min-height: 100vh; background: transparent !important; }
 .app-shell::before {
   position: fixed; z-index: -1; inset: 0;
   background: rgba(2, 4, 9, .91);

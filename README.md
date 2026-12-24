@@ -50,3 +50,11 @@ This repository has its own visual design, typography, React implementation, and
 ## Background treatment
 
 The original ambient glow is replaced by a pitch-black base with a custom WebGL pixel-matrix effect. Sparse purple pixel columns fall at varied speeds, with brighter violet leading pixels and a CSS pixel-grid fallback when WebGL is unavailable. The effect respects reduced-motion preferences and sits behind all content.
+
+
+## Motion system
+
+- Lenis provides smooth wheel scrolling.
+- Lenis is advanced by the GSAP ticker so ScrollTrigger stays synchronised.
+- GSAP animates the hero, dashboard entry, chart drawing, data bars, severity gauge, and scroll-revealed sections.
+- Animation and smooth-scroll behavior respect the user's reduced-motion preference.

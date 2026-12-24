@@ -21,7 +21,7 @@
   --shadow: 0 28px 90px rgba(0, 0, 0, .48);
 }
 html, body { color: var(--ink) !important; background: #03050a !important; }
-body { font-family: "Sora", sans-serif !important; }
+body { font-family: "JetBrains Mono", monospace !important; }
 .app-shell { position: relative; z-index: 1; isolation: isolate; overflow: visible; min-height: 100vh; background: transparent !important; }
 .app-shell::before {
   position: fixed; z-index: -1; inset: 0;
@@ -730,4 +730,60 @@ body { font-family: "Sora", sans-serif !important; }
   .reports-view-head { padding: 3px; font-size: 3px; }
   .activity-note { gap: 4px; }
   .activity-note p,.activity-note-tag { display: none; }
+}
+
+
+/* Final typography polish — one consistent JetBrains Mono family. */
+:root {
+  font-family: "JetBrains Mono", monospace !important;
+  --font: "JetBrains Mono", monospace !important;
+}
+html, body, button, a, input, textarea, select,
+.dashboard-app, .dashboard-app button, .dashboard-app span,
+.dashboard-app strong, .dashboard-app small, .dashboard-app b,
+.demo-card, .issue-card, .step-card, .tracking-panel, .portal-card {
+  font-family: "JetBrains Mono", monospace !important;
+}
+.hero-title {
+  font-family: "JetBrains Mono", monospace !important;
+  font-size: clamp(46px, 5.9vw, 74px) !important;
+  font-weight: 700 !important;
+  line-height: 1.08 !important;
+  letter-spacing: -.085em !important;
+}
+.section-title {
+  font-family: "JetBrains Mono", monospace !important;
+  font-size: clamp(34px, 4.2vw, 54px) !important;
+  font-weight: 600 !important;
+  line-height: 1.14 !important;
+  letter-spacing: -.075em !important;
+}
+.hero-description, .section-intro, .tracking-copy > p,
+.steps-heading > p, .portals-heading > p, .portal-card > p,
+.issue-card p, .step-card p {
+  font-family: "JetBrains Mono", monospace !important;
+  letter-spacing: -.045em;
+}
+.hero-description { max-width: 610px !important; line-height: 1.9 !important; }
+.hero-copy-block { max-width: 930px !important; }
+.brand-name { font-size: 10px !important; letter-spacing: -.045em !important; }
+.nav-links a, .button, .hero-text-link { letter-spacing: -.055em; }
+.issue-card h3, .step-card h3, .portal-card h3,
+.tracking-panel-head h3, .demo-card-heading h4 {
+  font-family: "JetBrains Mono", monospace !important;
+  letter-spacing: -.075em !important;
+}
+.site-footer { font-family: "JetBrains Mono", monospace !important; }
+
+/* The laptop is a still product showcase after its entrance. */
+.laptop-stage {
+  transform: none;
+  will-change: opacity, transform;
+}
+@media (prefers-reduced-motion: reduce) {
+  .laptop-stage { transform: none !important; }
+}
+@media (max-width: 760px) {
+  .hero-title { font-size: clamp(38px, 8.8vw, 58px) !important; }
+  .section-title { font-size: clamp(30px, 7vw, 44px) !important; }
 }

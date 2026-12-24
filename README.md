@@ -4,7 +4,7 @@ A citizen-first smart-city complaint platform concept.
 
 ## Current phase: landing page
 
-This repository contains an original React landing page. The hero places an interactive HTML/CSS laptop mockup at the centre of the page. Its demo workspace lets visitors switch between Overview, Reports, and Analytics views.
+This repository contains an original React landing page. The hero places an interactive HTML/CSS laptop mockup at the centre of the page. Its demo workspace uses a near-black interface and lets visitors switch between Overview, Reports, and Analytics views. A custom animated WebGL shader paints a live blue, violet, and cyan gradient behind the black glass surfaces.
 
 The dashboard shown inside the laptop is illustrative sample data. Citizen authentication, complaint submission, admin operations, notifications, and live tracking are planned for later phases and are not connected yet.
 
@@ -14,8 +14,10 @@ The dashboard shown inside the laptop is illustrative sample data. Citizen authe
 - HTML5 and CSS3
 - GSAP + ScrollTrigger
 - Lenis smooth scrolling
+- Custom WebGL fragment shader for animated ambient gradients
 - Lucide React icons
 - Sora typography (one consistent sans-serif family)
+- Black glass surfaces with 5–10% gradient bleed-through
 
 ## Run locally
 

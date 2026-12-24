@@ -82,7 +82,7 @@ const steps = [
   {
     number: "02",
     title: "Get it to the right desk.",
-    body: "A report can be categorised and prioritised so the right municipal team can review it.",
+    body: "Reports can be categorised, given a severity context, and routed for municipal review. A built-in civic assistant can also answer common reporting questions.",
     icon: Sparkles,
   },
   {
@@ -348,7 +348,7 @@ function TransparencySection() {
               <div><b>Resolved</b><span>Confirmation and closure</span></div>
             </div>
           </div>
-          <div className="tracking-preview-foot"><ShieldCheck size={15} /><span>Illustrative preview · status updates will appear here</span></div>
+          <div className="tracking-preview-foot"><ShieldCheck size={15} /><span>Status updates can notify citizens · rejection reasons stay visible</span></div>
         </div>
       </div>
     </section>
@@ -396,13 +396,13 @@ function AccessSection() {
           <article className="access-card access-citizen reveal">
             <div className="access-card-head"><span>01 / FOR RESIDENTS</span><span className="access-icon"><MessageCircle size={19} /></span></div>
             <h3>Make your<br /><span className="serif-accent">voice count.</span></h3>
-            <p>Report what needs fixing, keep your complaint ID close, and follow the response without wondering what happens next.</p>
+            <p>Report issues, keep your complaint ID close, revisit your history, and receive clear updates as the city responds.</p>
             <div className="access-card-foot"><span>THE CITIZEN EXPERIENCE</span><span className="coming-soon">COMING IN NEXT PHASE</span></div>
           </article>
           <article className="access-card access-admin reveal">
             <div className="access-card-head"><span>02 / FOR CITY TEAMS</span><span className="access-icon"><ShieldCheck size={19} /></span></div>
             <h3>Turn reports<br /><span className="serif-accent">into action.</span></h3>
-            <p>Review incoming issues, prioritise field work, update progress, and keep every resolution accountable.</p>
+            <p>Review incoming reports, search and filter by category or severity, use operational analytics, assign next steps, and keep every resolution accountable.</p>
             <div className="access-card-foot"><span>THE ADMIN WORKSPACE</span><span className="coming-soon">COMING IN NEXT PHASE</span></div>
           </article>
         </div>

@@ -28,6 +28,7 @@ import {
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Lenis from "lenis";
+import AmbientShader from "./components/AmbientShader.jsx";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -403,6 +404,7 @@ export default function App() {
 
   return (
     <div className="app-shell" ref={appRef}>
+      <AmbientShader />
       <Header />
       <main>
         <Hero />

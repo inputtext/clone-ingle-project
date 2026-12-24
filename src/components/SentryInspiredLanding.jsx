@@ -1,8 +1,5 @@
 import {
-  Activity, ArrowRight, ArrowUpRight, BellRing, Check, ChevronRight,
-  CircleDot, ClipboardCheck, Construction, Droplets, Footprints, Lightbulb,
-  MapPin, RadioTower, ShieldCheck, Sparkles, TimerReset, Trash2, Trees,
-  Waves, Zap,
+  Activity, ArrowRight, ArrowUpRight, ClipboardCheck, MapPin, RadioTower,
 } from "lucide-react";
 import "./sentry-inspired.css";
 
@@ -236,8 +233,8 @@ export default function SentryInspiredLanding({ navigate, appRef }) {
             <div className="sentry-hero-copy">
               <div className="sentry-kicker"><span /> CITY SIGNAL / NAGPUR / 2026</div>
               <h1 className="sentry-title">
-                <span className="sentry-title-line">Make every issue</span>
-                <span className="sentry-title-line">impossible to <em>ignore.</em></span>
+                <span className="sentry-title-line">Make your city</span>
+                <span className="sentry-title-line">a little <em>better.</em></span>
               </h1>
               <p className="sentry-hero-lead">From the first report to the final response, bring citizens and city teams into one clear line of action.</p>
               <div className="sentry-hero-actions">
@@ -248,8 +245,8 @@ export default function SentryInspiredLanding({ navigate, appRef }) {
             </div>
             <SignalArtwork />
             <div className="sentry-hero-bottom">
-              <div className="sentry-partner-label">A CLEARER VIEW OF EVERYDAY CITY LIFE</div>
-              <div className="sentry-proof-stats"><span><b>08</b><small>WARDS IN VIEW</small></span><span><b>01</b><small>CONNECTED WORKFLOW</small></span><span><b>24/7</b><small>REPORT TRACKING</small></span></div>
+              <div className="sentry-partner-label">ILLUSTRATIVE PRODUCT PREVIEW / CITY DATA</div>
+              <div className="sentry-proof-stats"><span><b>08</b><small>WARDS IN VIEW</small></span><span><b>01</b><small>CONNECTED WORKFLOW</small></span><span><b>01</b><small>REPORT REFERENCE</small></span></div>
             </div>
           </div>
         </section>

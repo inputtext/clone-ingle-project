@@ -1043,3 +1043,23 @@ html, body { background: #000 !important; }
 @media (prefers-reduced-motion: reduce) {
   .ambient-shader.shader-fallback { animation: none !important; }
 }
+
+
+/* Portal launch links on the public landing page. */
+.cp-portal-launch {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 15px;
+  padding: 9px 0 3px;
+  border: 0;
+  color: #b7a0ff;
+  background: transparent;
+  font: 700 8px "JetBrains Mono", monospace;
+}
+.cp-portal-launch:hover { color: #eee4ff; }
+.cp-signout { color: #9d93b0; }
+.cp-signout:hover { color: #f08b91; border-color: rgba(241,107,116,.24); }
+@media (max-width: 560px) {
+  .cp-signout { display: grid; width: 31px; height: 31px; }
+}

@@ -30,6 +30,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Lenis from "lenis";
 import AmbientShader from "./components/AmbientShader.jsx";
 import CivicPortal from "./components/CivicPortal.jsx";
+import ThemeToggle from "./components/ThemeToggle.jsx";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -63,7 +64,7 @@ function Brand({ footer = false }) {
   );
 }
 
-function Header({ navigate }) {
+function Header({ navigate, theme, onToggleTheme }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const closeMenu = () => setMenuOpen(false);
 
@@ -80,7 +81,7 @@ function Header({ navigate }) {
           <a href="#transparency" onClick={closeMenu}>Transparency</a>
           <a href="/portal/admin/login" onClick={(event) => { event.preventDefault(); closeMenu(); navigate("/portal/admin/login"); }}>For city teams <ArrowUpRight size={13} /></a>
         </nav>
-        <a className="button button-dark nav-button" href="/portal/report" onClick={(event) => { event.preventDefault(); navigate("/portal/report"); }}>Make a report <ArrowUpRight size={15} /></a>
+        <div className="nav-actions"><ThemeToggle theme={theme} onToggle={onToggleTheme} /><a className="button button-dark nav-button" href="/portal/report" onClick={(event) => { event.preventDefault(); navigate("/portal/report"); }}>Make a report <ArrowUpRight size={15} /></a></div>
       </div>
     </header>
   );
@@ -461,6 +462,27 @@ function Footer() {
 export default function App() {
   const appRef = useRef(null);
   const [currentPath, setCurrentPath] = useState(() => window.location.pathname || "/");
+  const [theme, setTheme] = useState(() => {
+    try {
+      return window.localStorage.getItem("civic-signal:theme") === "light" ? "light" : "dark";
+    } catch {
+      return "dark";
+    }
+  });
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    document.documentElement.style.colorScheme = theme;
+    try {
+      window.localStorage.setItem("civic-signal:theme", theme);
+    } catch {
+      // Theme preference remains available for the current session.
+    }
+  }, [theme]);
+
+  function toggleTheme() {
+    setTheme((current) => current === "dark" ? "light" : "dark");
+  }
 
   function navigate(to) {
     if (window.location.pathname !== to) window.history.pushState({}, "", to);
@@ -557,13 +579,13 @@ export default function App() {
     };
   }, [isPortal, currentPath]);
 
-  if (isPortal) return <CivicPortal path={currentPath} navigate={navigate} />;
+  if (isPortal) return <CivicPortal path={currentPath} navigate={navigate} theme={theme} onToggleTheme={toggleTheme} />;
 
   return (
     <div className="app-shell" ref={appRef}>
       <AmbientShader />
       <div className="ambient-veil" aria-hidden="true" />
-      <Header navigate={navigate} />
+      <Header navigate={navigate} theme={theme} onToggleTheme={toggleTheme} />
       <main>
         <Hero navigate={navigate} />
         <IssuesSection />

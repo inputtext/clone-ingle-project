@@ -87,33 +87,33 @@ function SignalArtwork() {
         </g>
 
         {/* Signal core */}
-        <ellipse cx="385" cy="258" rx="66" ry="35" fill="#79b5ff" opacity=".55" filter="url(#blueGlow)" />
+        <ellipse className="sentry-core-glow" cx="385" cy="258" rx="66" ry="35" fill="#79b5ff" opacity=".55" filter="url(#blueGlow)" />
         <path d="M385 191L430 215V273L385 298L340 273V215Z" fill="#0d3fc4" fillOpacity=".55" stroke="#c8e3ff" strokeOpacity=".82" />
         <path d="M385 191L430 215L385 239L340 215Z" fill="#a8d1ff" fillOpacity=".45" stroke="#e4f1ff" strokeOpacity=".8" />
         <path d="M340 215V273L385 298V239Z" fill="#1748cc" fillOpacity=".55" stroke="#90c2ff" strokeOpacity=".72" />
         <path d="M430 215V273L385 298V239Z" fill="#0a2b9d" fillOpacity=".8" stroke="#9bcaff" strokeOpacity=".68" />
-        <circle cx="385" cy="239" r="18" fill="url(#core)" />
-        <circle cx="385" cy="239" r="6" fill="#fff" />
-        <circle cx="385" cy="239" r="29" fill="none" stroke="#d9ecff" strokeOpacity=".58" />
-        <path d="M385 198V161" stroke="url(#beam)" strokeWidth="1.5" />
+        <circle className="sentry-core-light" cx="385" cy="239" r="18" fill="url(#core)" />
+        <circle className="sentry-core-node" cx="385" cy="239" r="6" fill="#fff" />
+        <circle className="sentry-core-ring" cx="385" cy="239" r="29" fill="none" stroke="#d9ecff" strokeOpacity=".58" />
+        <path className="sentry-signal-beam" d="M385 198V161" stroke="url(#beam)" strokeWidth="1.5" />
         <circle cx="385" cy="157" r="4" fill="#fff" filter="url(#softGlow)" />
         <circle cx="385" cy="157" r="2" fill="#fff" />
 
         {/* Report connections and beacons */}
-        <g fill="none" stroke="#bbdcff" strokeWidth="1.15" strokeOpacity=".85">
+        <g className="sentry-connection-lines" fill="none" stroke="#bbdcff" strokeWidth="1.15" strokeOpacity=".85">
           <path d="M189 235L119 197L74 197" strokeDasharray="3 5" />
           <path d="M580 228L645 192L696 192" strokeDasharray="3 5" />
           <path d="M526 342L628 396L691 396" strokeDasharray="3 5" />
           <path d="M244 354L160 405L101 405" strokeDasharray="3 5" />
         </g>
         <g>
-          <circle cx="189" cy="235" r="10" fill="#4c91ff" opacity=".4" filter="url(#softGlow)" />
+          <circle className="sentry-beacon-glow" cx="189" cy="235" r="10" fill="#4c91ff" opacity=".4" filter="url(#softGlow)" />
           <circle cx="189" cy="235" r="4" fill="#d8ebff" />
-          <circle cx="580" cy="228" r="10" fill="#4c91ff" opacity=".4" filter="url(#softGlow)" />
+          <circle className="sentry-beacon-glow" cx="580" cy="228" r="10" fill="#4c91ff" opacity=".4" filter="url(#softGlow)" />
           <circle cx="580" cy="228" r="4" fill="#fff" />
-          <circle cx="526" cy="342" r="8" fill="#4c91ff" opacity=".4" filter="url(#softGlow)" />
+          <circle className="sentry-beacon-glow" cx="526" cy="342" r="8" fill="#4c91ff" opacity=".4" filter="url(#softGlow)" />
           <circle cx="526" cy="342" r="3" fill="#d8ebff" />
-          <circle cx="244" cy="354" r="8" fill="#4c91ff" opacity=".4" filter="url(#softGlow)" />
+          <circle className="sentry-beacon-glow" cx="244" cy="354" r="8" fill="#4c91ff" opacity=".4" filter="url(#softGlow)" />
           <circle cx="244" cy="354" r="3" fill="#d8ebff" />
         </g>
 

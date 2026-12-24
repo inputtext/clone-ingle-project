@@ -1,7 +1,7 @@
-@import url("https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&display=swap");
 
 :root {
-  font-family: "Sora", sans-serif;
+  font-family: "JetBrains Mono", monospace;
   color: #192431;
   background: #f6f5f2;
   font-synthesis: none;
@@ -23,7 +23,7 @@
   --orange: #ed8765;
   --cyan: #56a9ba;
   --green: #5f9c86;
-  --font: "Sora", sans-serif;
+  --font: "JetBrains Mono", monospace;
   --shadow: 0 26px 70px rgba(27, 43, 63, .12);
 }
 

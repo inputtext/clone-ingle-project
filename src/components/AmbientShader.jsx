@@ -24,7 +24,7 @@ const fragmentSource = [
   "  color+=vec3(0.22,0.12,0.68)*v1;",
   "  color+=vec3(0.02,0.32,0.48)*c1;",
   "  color+=vec3(0.06,0.12,0.36)*b2;",
-  "  float vignette=smoothstep(1.15,0.12,length(p*vec2(0.85,1.1)));",
+  "  float vignette=1.0-smoothstep(0.12,1.15,length(p*vec2(0.85,1.1)));",
   "  color*=0.62+vignette*0.38;",
   "  gl_FragColor=vec4(color,1.0);",
   "}"

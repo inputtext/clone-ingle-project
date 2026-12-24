@@ -687,6 +687,22 @@
   .sentry-footer-inner { min-height: 110px; align-items: flex-start; flex-wrap: wrap; justify-content: space-between; padding: 20px 0; }
   .sentry-footer-inner > span { order: 3; width: 100%; }
 }
+
+
+/* GSAP animated SVG layers: transforms stay on the SVG paint layer. */
+.sentry-artwork { will-change: transform; }
+.sentry-core-ring,
+.sentry-core-light,
+.sentry-core-node,
+.sentry-core-glow,
+.sentry-beacon-glow {
+  transform-box: fill-box;
+  transform-origin: center;
+  will-change: transform, opacity;
+}
+.sentry-connection-lines { will-change: stroke-dashoffset; }
+.sentry-signal-beam { will-change: opacity; }
+
 @media (prefers-reduced-motion: reduce) {
   .sentry-site *, .sentry-site *::before, .sentry-site *::after {
     scroll-behavior: auto !important;

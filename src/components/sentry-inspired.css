@@ -706,9 +706,7 @@
 .sentry-core-node,
 .sentry-core-glow,
 .sentry-beacon-glow {
-  transform-box: fill-box;
-  transform-origin: center;
-  will-change: transform, opacity;
+  will-change: opacity;
 }
 .sentry-connection-lines { will-change: stroke-dashoffset; }
 .sentry-signal-beam { will-change: opacity; }

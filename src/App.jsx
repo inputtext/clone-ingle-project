@@ -506,6 +506,7 @@ export default function App() {
   return (
     <div className="app-shell" ref={appRef}>
       <AmbientShader />
+      <div className="ambient-veil" aria-hidden="true" />
       <Header />
       <main>
         <Hero />

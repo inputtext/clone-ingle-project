@@ -28,7 +28,7 @@ import {
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Lenis from "lenis";
-import AmbientShader from "./components/AmbientShader.jsx";
+import SentryInspiredLanding from "./components/SentryInspiredLanding.jsx";
 import CivicPortal from "./components/CivicPortal.jsx";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -549,46 +549,54 @@ export default function App() {
 
         const hero = gsap.timeline({ defaults: { ease: "power3.out" } });
         hero
-          .from(".site-header", { y: -14, autoAlpha: 0, duration: 0.55 })
-          .from(".hero-title .headline-line", { yPercent: 110, rotate: 1.5, duration: 0.82, stagger: 0.13 }, "-=0.2")
-          .from(".hero-description", { y: 14, autoAlpha: 0, duration: 0.58 }, "-=0.35")
-          .from(".hero-actions > *", { y: 14, autoAlpha: 0, duration: 0.5, stagger: 0.12 }, "-=0.3")
-          .from(".laptop-stage", { y: 42, rotateX: 4, scale: 0.975, autoAlpha: 0, transformOrigin: "50% 90%", duration: 1.1 }, "-=0.05")
-          .from(".civic-dashboard-grid > .demo-card", { y: 12, autoAlpha: 0, stagger: 0.07, duration: 0.38 }, "-=0.48");
+          .from(".sentry-header", { y: -16, autoAlpha: 0, duration: 0.6 })
+          .from(".sentry-kicker", { y: 12, autoAlpha: 0, duration: 0.48 }, "-=0.25")
+          .from(".sentry-title-line", { yPercent: 105, autoAlpha: 0, duration: 0.82, stagger: 0.12 }, "-=0.18")
+          .from(".sentry-hero-lead", { y: 15, autoAlpha: 0, duration: 0.56 }, "-=0.35")
+          .from(".sentry-hero-actions > *", { y: 13, autoAlpha: 0, duration: 0.46, stagger: 0.12 }, "-=0.25")
+          .from(".sentry-art-svg", { y: 28, scale: 0.975, autoAlpha: 0, transformOrigin: "50% 50%", duration: 1.05 }, "-=0.25")
+          .from(".sentry-hero-bottom > *", { y: 12, autoAlpha: 0, stagger: 0.1, duration: 0.45 }, "-=0.42");
 
-        gsap.utils.toArray("[data-reveal]").forEach((element) => {
+        gsap.utils.toArray("[data-sentry-reveal]").forEach((element) => {
           gsap.from(element, {
-            y: 30,
+            y: 28,
             autoAlpha: 0,
-            duration: 0.72,
+            duration: 0.75,
             ease: "power2.out",
-            scrollTrigger: { trigger: element, start: "top 88%", once: true },
+            scrollTrigger: { trigger: element, start: "top 86%", once: true },
           });
         });
 
-        gsap.utils.toArray(".civic-line-chart .trend-path").forEach((path, index) => {
-          const length = path.getTotalLength();
-          gsap.set(path, { strokeDasharray: length, strokeDashoffset: length });
-          gsap.to(path, { strokeDashoffset: 0, duration: 1.65, delay: 0.85 + index * 0.13, ease: "power2.out" });
+        gsap.utils.toArray(".sentry-feature-art svg").forEach((svg, index) => {
+          gsap.from(svg, {
+            y: 16,
+            autoAlpha: 0,
+            duration: 0.7,
+            delay: index * 0.06,
+            ease: "power2.out",
+            scrollTrigger: { trigger: svg, start: "top 90%", once: true },
+          });
         });
 
-        gsap.from(".category-bar-track i", {
-          scaleY: 0, transformOrigin: "50% 100%", duration: 0.85, stagger: 0.075,
-          delay: 0.9, ease: "back.out(1.35)",
+        gsap.utils.toArray(".sentry-chart-line").forEach((path, index) => {
+          const length = path.getTotalLength();
+          gsap.set(path, { strokeDasharray: length, strokeDashoffset: length });
+          gsap.to(path, {
+            strokeDashoffset: 0,
+            duration: 1.6,
+            delay: 0.2 + index * 0.18,
+            ease: "power2.out",
+            scrollTrigger: { trigger: path, start: "top 88%", once: true },
+          });
         });
-        gsap.from(".severity-gauge", {
-          autoAlpha: 0, scale: 0.82, rotate: -18, transformOrigin: "50% 100%",
-          duration: 0.9, delay: 1.05, ease: "power3.out",
-        });
-        gsap.from(".analytics-chart i", {
-          scaleY: 0, transformOrigin: "50% 100%", duration: 0.7,
-          stagger: 0.055, delay: 1.15, ease: "power2.out",
-        });
-        gsap.fromTo(".dashboard-route path", { strokeDashoffset: 280 }, {
-          strokeDashoffset: 0, duration: 2.2, ease: "power2.inOut", delay: 1.1,
-        });
-        gsap.to(".dashboard-map-pin", {
-          y: -2, duration: 2.4, stagger: 0.2, repeat: -1, yoyo: true, ease: "sine.inOut",
+
+        gsap.from(".sentry-dashboard-main, .sentry-digest-card", {
+          y: 22,
+          autoAlpha: 0,
+          duration: 0.8,
+          stagger: 0.15,
+          ease: "power2.out",
+          scrollTrigger: { trigger: ".sentry-dashboard-composition", start: "top 82%", once: true },
         });
       }, appRef);
     }
@@ -608,19 +616,5 @@ export default function App() {
 
   if (isPortal) return <CivicPortal path={currentPath} navigate={navigate} theme={theme} onToggleTheme={toggleTheme} />;
 
-  return (
-    <div className="app-shell" ref={appRef}>
-      <AmbientShader />
-      <div className="ambient-veil" aria-hidden="true" />
-      <Header navigate={navigate} />
-      <main>
-        <Hero navigate={navigate} />
-        <IssuesSection />
-        <StepsSection />
-        <TrackingSection />
-        <PortalsSection navigate={navigate} />
-      </main>
-      <Footer />
-    </div>
-  );
+  return <SentryInspiredLanding navigate={navigate} appRef={appRef} />;
 }

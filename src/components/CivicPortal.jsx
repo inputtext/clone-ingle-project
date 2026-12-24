@@ -106,12 +106,19 @@ function PortalAuth({ mode, navigate, onLogin, onSignup, onDemoAdmin, onDemoCiti
         {!isAdmin ? (
           <div className="cp-auth-switch">{isSignup ? "Already have an account?" : "New to Civic / Signal?"} <button onClick={() => navigate(isSignup ? "/portal/login" : "/portal/signup")}>{isSignup ? "Sign in" : "Create account"}</button></div>
         ) : null}
-        <div className="cp-demo-divider"><span />LOCAL DEMO ACCESS<span /></div>
-        {isAdmin ? (
-          <button className="cp-secondary-button cp-full-button" onClick={onDemoAdmin}>Open demo admin workspace <ShieldCheck size={15} /></button>
-        ) : (
-          <button className="cp-secondary-button cp-full-button" onClick={onDemoCitizen}>Continue as demo citizen <Users size={15} /></button>
-        )}
+        <div className="cp-demo-divider"><span />TRY THE DEMO<span /></div>
+        <div className="cp-demo-options">
+          <button className="cp-demo-option" type="button" onClick={onDemoCitizen}>
+            <span className="cp-demo-option-icon cp-demo-citizen-icon"><Users size={16} /></span>
+            <span><b>Citizen demo</b><small>Submit and track reports</small></span>
+            <ArrowUpRight size={14} />
+          </button>
+          <button className="cp-demo-option" type="button" onClick={onDemoAdmin}>
+            <span className="cp-demo-option-icon cp-demo-admin-icon"><ShieldCheck size={16} /></span>
+            <span><b>Admin demo</b><small>Review and update complaints</small></span>
+            <ArrowUpRight size={14} />
+          </button>
+        </div>
         <div className="cp-auth-foot"><Info size={13} /> Local prototype access only. Authentication is not production-secure.</div>
       </div>
     </div>
@@ -488,6 +495,13 @@ function AdminOverview({ reports, navigate }) {
   const completion = total ? Math.round(resolved / total * 100) : 0;
   const high = reports.filter((r) => r.severity === "High" && r.status !== "Resolved" && r.status !== "Rejected").length;
   const recent = [...reports].sort((a,b) => new Date(b.createdAt)-new Date(a.createdAt)).slice(0,5);
+  const reviewQueue = [...reports]
+    .filter((report) => report.status === "Pending" || report.status === "In Progress")
+    .sort((a,b) => {
+      const severityRank = { High: 0, Medium: 1, Low: 2 };
+      return severityRank[a.severity] - severityRank[b.severity] || new Date(a.createdAt) - new Date(b.createdAt);
+    })
+    .slice(0,5);
   return (
     <div className="cp-page-stack">
       <div className="cp-welcome-row"><div><div className="cp-eyebrow">CITY OPERATIONS · NAGPUR</div><h1>Operations overview.</h1><p>Review incoming issues and keep every response accountable.</p></div><button className="cp-primary-button" onClick={() => navigate("/portal/admin/queue")}><ClipboardList size={15} /> Open complaint queue</button></div>
@@ -501,6 +515,29 @@ function AdminOverview({ reports, navigate }) {
         <section className="cp-panel"><div className="cp-panel-heading"><div><span className="cp-eyebrow">REPORT MIX</span><h2>Status overview</h2></div><StatusDonut reports={reports} /></div><div className="cp-status-legend"><span><i className="legend-pending" />Pending <b>{pending}</b></span><span><i className="legend-progress" />In progress <b>{active}</b></span><span><i className="legend-resolved" />Resolved <b>{resolved}</b></span><span><i className="legend-rejected" />Rejected <b>{rejected}</b></span></div><div className="cp-high-priority"><AlertCircle size={16} /><span><b>{high} high-priority open reports</b><small>Review urgent reports first.</small></span></div></section>
         <section className="cp-panel"><div className="cp-panel-heading"><div><span className="cp-eyebrow">CATEGORY DISTRIBUTION</span><h2>What residents report</h2></div><Gauge size={17} /></div><CategoryChart reports={reports} /></section>
       </div>
+      <section className="cp-panel cp-admin-review-panel">
+        <div className="cp-panel-heading">
+          <div><span className="cp-eyebrow">ACTION REQUIRED</span><h2>Complaints to review</h2><p className="cp-review-subtitle">{pending} pending · {active} in progress</p></div>
+          <button className="cp-text-button" onClick={() => navigate("/portal/admin/queue")}>Full complaint queue <ArrowRight size={14} /></button>
+        </div>
+        {reviewQueue.length ? (
+          <div className="cp-admin-review-list">
+            {reviewQueue.map((report) => (
+              <div className="cp-admin-review-row" key={report.id}>
+                <span className={"cp-review-priority cp-review-" + slug(report.severity)} />
+                <div className="cp-review-main">
+                  <b>{report.category}</b>
+                  <small>{report.id} · {report.citizenName} · {report.location}</small>
+                </div>
+                <div className="cp-review-meta"><SeverityBadge severity={report.severity} /><StatusBadge status={report.status} /></div>
+                <button className="cp-review-open" onClick={() => navigate("/portal/admin/report/" + report.id)}>Review <ArrowUpRight size={13} /></button>
+              </div>
+            ))}
+          </div>
+        ) : (
+          <EmptyState title="All caught up" copy="There are no pending or in-progress complaints to review." />
+        )}
+      </section>
       <section className="cp-panel"><div className="cp-panel-heading"><div><span className="cp-eyebrow">NEWEST SUBMISSIONS</span><h2>Recent reports</h2></div><button className="cp-text-button" onClick={() => navigate("/portal/admin/queue")}>View queue <ArrowRight size={14} /></button></div><ComplaintTable reports={recent} admin onOpen={(id) => navigate("/portal/admin/report/" + id)} /></section>
     </div>
   );
